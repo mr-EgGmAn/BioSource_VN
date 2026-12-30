@@ -455,7 +455,7 @@
         <div>
           <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-bold uppercase">Seller Portal • Chế độ Người bán</span>
           <h3 class="font-bold text-lg mt-0.5">Cổng Quản lý Nhà Cung Cấp (Bán hàng, CoA, Pool & Báo giá RFQ)</h3>
-          <div id="supScopeHint" class="text-[10px] text-cyan-200/80 mt-0.5">Chế độ Demo: hiển thị dữ liệu sàn & cập nhật đồng bộ hai chiều Buyer ↔ Supplier</div>
+          <div id="supScopeHint" class="text-[10px] text-cyan-200/80 mt-0.5">Dữ liệu và thao tác được giới hạn theo tài khoản Nhà cung cấp.</div>
         </div>
         <button type="button" onclick="closeModal('supplierModal')" class="text-slate-300 hover:text-white text-xl font-bold">✕</button>
       </div>
@@ -1061,7 +1061,10 @@
     function renderProducts(list) {
       document.getElementById('itemCount').innerText = `${list.length} items`;
       if (!list.length) {
-        document.getElementById('productGrid').innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">Không tìm thấy nguyên liệu phù hợp với bộ lọc hiện tại. <button type="button" onclick="resetFilters()" class="text-sky-600 font-bold hover:underline">Đặt lại bộ lọc</button></div>`;
+        const emptyMessage = PRODUCTS.length
+          ? `Không tìm thấy nguyên liệu phù hợp với bộ lọc hiện tại. <button type="button" onclick="resetFilters()" class="text-sky-600 font-bold hover:underline">Đặt lại bộ lọc</button>`
+          : 'Danh mục chưa có nguyên liệu. Nhà cung cấp đã được xác minh có thể đăng sản phẩm đầu tiên.';
+        document.getElementById('productGrid').innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">${emptyMessage}</div>`;
         return;
       }
       document.getElementById('productGrid').innerHTML = list.map(p => {
