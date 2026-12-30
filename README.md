@@ -28,7 +28,7 @@ Never put a Supabase service-role key, R2 credential, or Resend key in frontend 
 
 The workflow at [.github/workflows/pages.yml](./.github/workflows/pages.yml) runs tests, builds the static site, and deploys it to GitHub Pages when changes are pushed to `main`.
 
-1. In repository **Settings → Pages**, select **GitHub Actions** as the deployment source.
+1. The workflow attempts to enable GitHub Pages automatically. If repository permissions prevent it, open **Settings → Pages** and select **GitHub Actions** as the deployment source.
 2. Add Actions repository variables `SUPABASE_URL` and `SUPABASE_ANON_KEY` to configure the browser client. These values are public; keep all server credentials in Supabase Edge Function secrets.
 3. Push to `main` or run the workflow manually under **Actions**.
 4. Confirm the deployment job succeeds and use its published URL to verify the site.
