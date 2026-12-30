@@ -21,27 +21,36 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Validate frontend
-        run: node --test
+        run: npm test
 
-      - name: Prepare static site
+      - name: Build frontend
         env:
-          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: npm run build
+
+      - name: Prepare Pages entry point
         run: |
-          mkdir -p _site
-          cp -R interface/. _site/
-          cp interface/BioSource_VN_final.html _site/index.html
-          node -e 'require("fs").writeFileSync("_site/supabase-config.js", "window.BIOSOURCE_CONFIG = " + JSON.stringify({ supabaseUrl: process.env.SUPABASE_URL || "", supabaseAnonKey: process.env.SUPABASE_ANON_KEY || "" }) + ";\n")'
-          touch _site/.nojekyll
+          cp dist/BioSource_VN_final.html dist/index.html
+          touch dist/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: dist
 
   deploy:
     environment:

@@ -4,7 +4,7 @@ Responsive Vietnamese B2B ingredients marketplace, deployed as a static site on 
 
 ## Local preview
 
-Open `interface/BioSource_VN_final.html` directly in a browser to preview the current prototype. Supabase-backed features require a configured Supabase project; GitHub Pages only serves the frontend and does not provide a server-side runtime.
+Run `npm ci` and `npm run dev`, then open the local Vite URL. Copy `.env.example` to `.env.local` and add the public Supabase URL and anon/publishable key to enable backend connectivity. Without them, backend-dependent features remain unavailable. GitHub Pages only serves the frontend and does not provide a server-side runtime.
 
 ## Production architecture
 
