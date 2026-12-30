@@ -10,6 +10,19 @@
   <style>
     body { font-family: 'Inter', sans-serif; background: #f1f5f9; }
     .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    :focus-visible { outline: 3px solid #0ea5e9; outline-offset: 2px; }
+    [data-backdrop="true"] { overscroll-behavior: contain; }
+    [data-backdrop="true"] > div { max-height: 90vh; overflow-y: auto; }
+    @supports (height: 100dvh) {
+      [data-backdrop="true"] > div { max-height: calc(100dvh - 2rem); }
+    }
+    @media (max-width: 640px) {
+      [data-backdrop="true"] { padding: .5rem; }
+      [data-backdrop="true"] > div { max-height: calc(100vh - 1rem); }
+      @supports (height: 100dvh) {
+        [data-backdrop="true"] > div { max-height: calc(100dvh - 1rem); }
+      }
+    }
   </style>
 </head>
 <body class="text-slate-800">
@@ -490,8 +503,8 @@
             <div class="p-3.5 rounded-xl border border-slate-200 bg-white"><div class="flex items-center justify-between gap-2 mb-2"><div class="font-bold text-slate-800">Phân bố theo Quality Grade</div><span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-semibold">Toàn danh mục (15 mã)</span></div><div id="supChartGrade" class="space-y-2.5"></div></div>
             <div class="p-3.5 rounded-xl border border-slate-200 bg-white"><div class="flex items-center justify-between gap-2 mb-2"><div class="font-bold text-slate-800">Top Tiến độ Gom đơn Pool (%)</div><span id="supPoolScopeBadge" class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-[10px] font-semibold">Theo slicer hiện tại</span></div><div id="supChartPool" class="space-y-2"></div></div>
           </div>
-          <div class="border border-slate-200 rounded-xl overflow-hidden">
-            <table class="w-full text-left border-collapse">
+          <div class="border border-slate-200 rounded-xl overflow-x-auto">
+            <table class="min-w-[700px] w-full text-left border-collapse">
               <thead class="bg-slate-50 text-slate-500 text-[10px] uppercase">
                 <tr><th class="p-2.5">Nguyên liệu</th><th class="p-2.5">CAS No.</th><th class="p-2.5">Grade</th><th class="p-2.5">Giá Spot (VNĐ/kg)</th><th class="p-2.5">Công nợ</th><th class="p-2.5">Pool</th><th class="p-2.5 text-right">Thao tác</th></tr>
               </thead>
