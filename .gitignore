@@ -5,3 +5,4 @@ site/
 .env.*
 !.env.example
 interface/supabase-config.local.js
+supabase/.temp/

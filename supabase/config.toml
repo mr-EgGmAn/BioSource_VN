@@ -1,0 +1,7 @@
+project_id = "biosource-vn"
+
+[functions.coa-signed-url]
+verify_jwt = true
+
+[functions.dispatch-email]
+verify_jwt = true
