@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BioSource VN v8.8 — B2B Raw Materials & Ingredients Hub</title>
+  <title>BioSource VN | B2B Ingredients Marketplace</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -129,6 +129,7 @@
 
     <!-- MAIN CONTENT -->
     <main class="flex-1 min-w-0">
+      <div id="backendStatus" class="hidden mb-3 px-4 py-3 rounded-xl border text-sm" role="status" aria-live="polite"></div>
       <div class="bg-white rounded-xl border border-slate-200 px-4 py-2.5 mb-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="font-bold text-sm text-slate-900">Nguyên liệu</span>
@@ -204,21 +205,13 @@
       </div>
 
       <div id="authPanelLogin" class="p-5 space-y-3 text-xs">
-        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1">
-          <div class="font-bold text-slate-800">Tài khoản Demo (mật khẩu chung: <span class="font-mono">123456</span>)</div>
-          <div class="flex justify-between"><span><b>Buyer (Verified):</b> An Khang</span><span class="font-mono text-indigo-700 cursor-pointer hover:underline" onclick="quickFillLogin('buyer@ankhang.vn')">buyer@ankhang.vn</span></div>
-          <div class="flex justify-between"><span><b>Buyer (Pending KYB):</b> Hoa Sen</span><span class="font-mono text-amber-700 cursor-pointer hover:underline" onclick="quickFillLogin('buyer.pending@demo.vn')">buyer.pending@demo.vn</span></div>
-          <div class="flex justify-between"><span><b>NCC A:</b> Saigon ChemPharm</span><span class="font-mono text-sky-700 cursor-pointer hover:underline" onclick="quickFillLogin('sales@saigonchempharm.vn')">sales@saigonchempharm.vn</span></div>
-          <div class="flex justify-between"><span><b>NCC B:</b> Dược Phúc Thái</span><span class="font-mono text-sky-700 cursor-pointer hover:underline" onclick="quickFillLogin('sales@duocphucthai.vn')">sales@duocphucthai.vn</span></div>
-          <div class="flex justify-between"><span><b>NCC C:</b> VietBio Ingredients</span><span class="font-mono text-sky-700 cursor-pointer hover:underline" onclick="quickFillLogin('sales@vietbio.vn')">sales@vietbio.vn</span></div>
-        </div>
         <div>
           <label class="font-bold text-slate-700">Email *</label>
-          <input id="loginEmail" type="email" value="buyer@ankhang.vn" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
+          <input id="loginEmail" type="email" autocomplete="username" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
         </div>
         <div>
           <label class="font-bold text-slate-700">Mật khẩu *</label>
-          <input id="loginPass" type="password" value="123456" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
+          <input id="loginPass" type="password" autocomplete="current-password" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
         </div>
         <div class="flex gap-2 pt-2">
           <button type="button" id="authLogoutBtn" onclick="logoutUser()" class="hidden px-4 py-2 rounded-lg border border-rose-300 text-rose-600 font-bold hover:bg-rose-50">Đăng xuất</button>
@@ -244,7 +237,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <div>
             <label id="authCompanyLabel" class="font-bold text-slate-700">Tên Nhà máy sản xuất *</label>
-            <input id="authCompany" type="text" placeholder="e.g., Nhà máy Dược Mỹ phẩm An Khang" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
+            <input id="authCompany" type="text" placeholder="Tên doanh nghiệp" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
           </div>
           <div>
             <label class="font-bold text-slate-700">Mã số thuế (MST) *</label>
@@ -283,11 +276,11 @@
       <div class="p-5 space-y-3 text-xs">
         <div class="p-2.5 rounded-lg bg-sky-50 border border-sky-200 text-sky-950 space-y-0.5">
           <div><b>Gửi tới NCC:</b> <span id="sampleSupplierName">—</span></div>
-          <div><b>Email Sales:</b> <span id="sampleSupplierEmail" class="font-mono font-bold text-sky-700">—</span></div>
+          <div id="sampleSupplierEmail">Yêu cầu được lưu trong marketplace.</div>
         </div>
         <div>
           <label class="font-bold text-slate-700">Tên người nhận / Công ty *</label>
-          <input id="sampleRecipient" type="text" placeholder="e.g., Trần Quốc Bảo (Nhà máy An Khang)" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
+          <input id="sampleRecipient" type="text" placeholder="Tên người nhận" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
         </div>
         <div>
           <label class="font-bold text-slate-700">Số điện thoại liên hệ *</label>
@@ -324,24 +317,13 @@
           <div><b>NCC:</b> <span id="poolSupplierName">—</span></div>
           <div><b>Tiến độ hiện tại:</b> <span id="poolProgressText" class="font-bold">—</span></div>
         </div>
-        <div class="grid grid-cols-2 gap-2">
+        <div>
           <div>
             <label class="font-bold text-slate-700">Số lượng tham gia (kg) *</label>
             <input id="poolQtyKg" type="number" min="1" step="0.5" value="1" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
           </div>
-          <div>
-            <label class="font-bold text-slate-700">SĐT / Zalo Buyer *</label>
-            <input id="poolPhone" type="text" placeholder="090x xxx xxx" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
-          </div>
         </div>
-        <div>
-          <label class="font-bold text-slate-700">Tên Công ty / Nhà máy (Buyer) *</label>
-          <input id="poolCompany" type="text" placeholder="e.g., Nhà máy Dược Mỹ phẩm An Khang" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
-        </div>
-        <div>
-          <label class="font-bold text-slate-700">Email nhận thông báo chốt pool *</label>
-          <input id="poolEmail" type="email" placeholder="thumua@nhamay.vn" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
-        </div>
+        <div id="poolBuyerSummary" class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700"></div>
         <div>
           <label class="font-bold text-slate-700">Ghi chú gom đơn</label>
           <input id="poolNote" type="text" placeholder="e.g., Cần CoA lô xuất xưởng, ưu tiên ghép lô sớm" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
@@ -370,34 +352,23 @@
       </div>
       <div class="p-5 space-y-3 text-xs">
         <div class="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-0.5">
-          <div><b>Gửi tới NCC:</b> <span id="purchaseSupplierName">—</span></div>
-          <div><b>Email Sales:</b> <span id="purchaseSupplierEmail" class="font-mono font-bold text-emerald-700">—</span></div>
+          <div><b>Nhà cung cấp:</b> <span id="purchaseSupplierName">—</span></div>
+          <div id="purchaseSupplierEmail">Yêu cầu được lưu trong marketplace.</div>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="font-bold text-slate-700">Số lượng dự kiến *</label>
             <input id="purchaseQty" type="text" placeholder="e.g., 50 kg, 100 kg" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
           </div>
-          <div>
-            <label class="font-bold text-slate-700">SĐT / Zalo Buyer *</label>
-            <input id="purchasePhone" type="text" placeholder="090x xxx xxx" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
-          </div>
         </div>
-        <div>
-          <label class="font-bold text-slate-700">Tên Công ty / Nhà máy (Buyer) *</label>
-          <input id="purchaseCompany" type="text" placeholder="e.g., Nhà máy Dược Mỹ phẩm An Khang" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
-        </div>
-        <div>
-          <label class="font-bold text-slate-700">Email nhận báo giá & hợp đồng *</label>
-          <input id="purchaseBuyerEmail" type="email" placeholder="thumua@nhamay.vn" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
-        </div>
+        <div id="purchaseBuyerSummary" class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700"></div>
         <div>
           <label class="font-bold text-slate-700">Ghi chú hợp đồng</label>
           <input id="purchaseNote" type="text" placeholder="e.g., Xuất VAT, cần hợp đồng nguyên tắc, giao đợt 1" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" />
         </div>
         <div class="flex gap-2 pt-2">
           <button type="button" onclick="closeModal('purchaseModal')" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-bold">Hủy</button>
-          <button type="button" onclick="confirmPurchaseRequest()" class="flex-1 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Gửi yêu cầu & Tạo mã REQ</button>
+          <button type="button" onclick="confirmPurchaseRequest()" class="flex-1 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold">Gửi yêu cầu mua</button>
         </div>
       </div>
     </div>
@@ -422,27 +393,6 @@
         <div class="flex gap-2 pt-1">
           <button type="button" onclick="cancelReasonAbort()" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-bold">Quay lại</button>
           <button type="button" onclick="confirmCancelReason()" class="flex-1 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold">Xác nhận hủy</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- EMAIL / RFQ SUMMARY DRAFT MODAL -->
-  <div id="emailDraftModal" data-backdrop="true" class="hidden fixed inset-0 z-[59] bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden">
-      <div class="bg-[#131921] text-white px-5 py-3.5 flex items-center justify-between">
-        <div>
-          <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">Bản nháp Email gửi Sales</div>
-          <h3 id="emailDraftTitle" class="font-bold text-sm mt-0.5">Mã yêu cầu: REQ-xxxx</h3>
-        </div>
-        <button type="button" onclick="closeModal('emailDraftModal')" class="text-slate-300 hover:text-white text-lg font-bold">✕</button>
-      </div>
-      <div class="p-5 space-y-3 text-xs">
-        <pre id="emailDraftBody" class="p-3 rounded-xl bg-slate-50 border border-slate-200 whitespace-pre-wrap font-mono text-[11px] text-slate-800 max-h-72 overflow-y-auto"></pre>
-        <div class="flex flex-wrap gap-2">
-          <button type="button" onclick="copyEmailDraft()" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-bold flex items-center justify-center gap-1.5 shadow-sm transition">📋 Copy email</button>
-          <button type="button" onclick="sendEmailDraft()" class="flex-1 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center justify-center gap-1.5 shadow-sm transition">✉️ Gửi email trực tiếp</button>
-          <button type="button" onclick="closeModal('emailDraftModal')" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 font-bold">Đóng</button>
         </div>
       </div>
     </div>
@@ -473,11 +423,11 @@
       <div class="p-6 overflow-y-auto flex-1 space-y-4">
         <div id="supStep1" class="space-y-4 text-xs">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div><label class="font-bold text-slate-700">Tên công ty / Nhà cung cấp *</label><input id="supCompany" type="text" value="Công ty TNHH Nguyên liệu Á Châu" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
-            <div><label class="font-bold text-slate-700">Mã số thuế (MST) *</label><input id="supTax" type="text" value="0316889922" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
-            <div><label class="font-bold text-slate-700">Sales Rep / Người phụ trách *</label><input id="supSales" type="text" value="Nguyễn Minh Quân" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
-            <div><label class="font-bold text-slate-700">Số điện thoại / Zalo *</label><input id="supPhone" type="text" value="0909 555 777" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
-            <div class="md:col-span-2"><label class="font-bold text-slate-700">Địa chỉ kho / Văn phòng *</label><input id="supAddress" type="text" value="KCN Tân Bình, TP. Hồ Chí Minh" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            <div><label class="font-bold text-slate-700">Tên công ty / Nhà cung cấp *</label><input id="supCompany" type="text" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            <div><label class="font-bold text-slate-700">Mã số thuế (MST) *</label><input id="supTax" type="text" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            <div><label class="font-bold text-slate-700">Sales Rep / Người phụ trách *</label><input id="supSales" type="text" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            <div><label class="font-bold text-slate-700">Số điện thoại / Zalo *</label><input id="supPhone" type="text" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            <div class="md:col-span-2"><label class="font-bold text-slate-700">Địa chỉ kho / Văn phòng *</label><input id="supAddress" type="text" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
           </div>
           <div class="p-4 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 text-center space-y-1">
             <div class="font-bold text-slate-700">Upload Giấy phép kinh doanh / GSP / GDP (PDF, JPG)</div>
@@ -521,27 +471,31 @@
             </div>
             <p id="supCoaFileName" class="text-[11px] text-slate-600 break-all"></p>
           </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="font-bold text-slate-700">Số lô</label><input id="supCoaLot" type="text" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            <div><label class="font-bold text-slate-700">Ngày hết hạn</label><input id="supCoaExpiry" type="date" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+          </div>
           <div id="casGradeConflictWarn" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-[11px] font-semibold"></div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div><label class="font-bold text-slate-700">Tên nguyên liệu (EN) *</label><input id="supNameEn" type="text" placeholder="e.g., Alpha-Arbutin 99%" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
             <div><label class="font-bold text-slate-700">Tên tiếng Việt *</label><input id="supNameVi" type="text" placeholder="e.g., Alpha-Arbutin làm trắng da" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
             <div><label class="font-bold text-slate-700">Số CAS *</label><input id="supCas" type="text" oninput="checkCasGradeConflict()" placeholder="e.g., 84380-01-8" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
             <div><label class="font-bold text-slate-700">Tên khoa học / INCI</label><input id="supSci" type="text" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
-            <div><label class="font-bold text-slate-700">Quality Grade (chỉ 1 grade) *</label><select id="supGrade" onchange="checkCasGradeConflict()" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 bg-white"><option value="Cosmetic Grade">Cosmetic Grade (Mỹ phẩm)</option><option value="Pharma Grade">Pharma Grade (Dược phẩm)</option><option value="Food Grade">Food Grade (Thực phẩm / TPCN)</option></select></div>
-            <div><label class="font-bold text-slate-700">Tiêu chuẩn (Standards)</label><input id="supStd" type="text" value="USP, GMP, ISO" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            <div><label class="font-bold text-slate-700">Quality Grade (chỉ 1 grade) *</label><select id="supGrade" onchange="checkCasGradeConflict()" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 bg-white"><option value="" selected disabled>Chọn grade</option><option value="Cosmetic Grade">Cosmetic Grade (Mỹ phẩm)</option><option value="Pharma Grade">Pharma Grade (Dược phẩm)</option><option value="Food Grade">Food Grade (Thực phẩm / TPCN)</option></select></div>
+            <div><label class="font-bold text-slate-700">Tiêu chuẩn (Standards)</label><input id="supStd" type="text" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
             <div><label class="font-bold text-slate-700">Giá bán lẻ 1–9 kg (VNĐ/kg)</label><input id="supPrice" type="number" min="0" step="1000" placeholder="VNĐ/kg" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
-            <div><label class="font-bold text-slate-700">MOQ (Mua tối thiểu) *</label><input id="supMoq" type="text" value="1 kg" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
+            <div><label class="font-bold text-slate-700">MOQ (Mua tối thiểu) *</label><input id="supMoq" type="text" placeholder="Ví dụ: 1 kg" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300" /></div>
             <div><label class="font-bold text-slate-700">Công nợ</label><select id="supPay" class="mt-1 w-full px-3 py-2 rounded-lg border border-slate-300 bg-white"><option value="Net 30">Net 30</option><option value="Net 45">Net 45</option><option value="Net 60">Net 60</option><option value="COD">COD</option></select></div>
             <div class="flex items-end gap-4 pb-2">
               <label class="flex items-center gap-1.5 font-semibold"><input id="supSample" type="checkbox" checked class="rounded" /> Có mẫu thử</label>
-              <label class="flex items-center gap-1.5 font-semibold"><input id="supPool" type="checkbox" checked class="rounded" /> Mở Pool 25kg</label>
+              <label class="flex items-center gap-1.5 font-semibold"><input id="supPool" type="checkbox" class="rounded" /> Mở Pool 25kg</label>
             </div>
           </div>
         </div>
 
         <div id="supStep4" class="hidden space-y-5 text-xs">
           <div>
-            <div class="flex items-center justify-between mb-2"><h4 class="font-bold text-sm text-slate-900">1. Đơn Pool đang gom (Đang gom → Đủ MOQ → Chốt PO)</h4><span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[10px] font-bold">Pool Pipeline</span></div>
+            <div class="flex items-center justify-between mb-2"><h4 class="font-bold text-sm text-slate-900">1. Trạng thái đơn Pool</h4><span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 text-[10px] font-bold">Pool Pipeline</span></div>
             <div id="supPoolsUpdateList" class="space-y-2"></div>
           </div>
           <div>
@@ -553,7 +507,7 @@
             <div id="supOrdersHistoryList" class="space-y-2"></div>
           </div>
           <div>
-            <div class="flex items-center justify-between mb-2"><h4 class="font-bold text-sm text-slate-900">4. Báo giá ngược cho RFQ từ Nhà máy <span class="text-rose-600">(Bắt buộc đính kèm CoA)</span></h4></div>
+            <div class="flex items-center justify-between mb-2"><h4 class="font-bold text-sm text-slate-900">4. Báo giá cho yêu cầu RFQ</h4></div>
             <div id="supRfqQuoteList" class="space-y-2"></div>
           </div>
           <div>
@@ -595,7 +549,6 @@
           <div class="font-bold text-slate-800">Giấy tờ / Chứng từ hiện có:</div>
           <div id="editProdDocsList" class="space-y-1 max-h-28 overflow-y-auto"></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-            <input id="editNewDocLabel" type="text" placeholder="Tên giấy tờ" class="px-3 py-2 rounded-lg border border-slate-300" />
             <label class="px-3 py-2 rounded-lg bg-sky-50 border border-sky-300 text-sky-700 font-bold text-center cursor-pointer">+ Chọn file PDF/Ảnh<input id="editNewDocFile" type="file" accept=".pdf,.jpg,.png" class="hidden" onchange="addDocToEditedProduct(this)" /></label>
           </div>
         </div>
@@ -631,7 +584,7 @@
               <input id="rfqCas" type="text" placeholder="Số CAS" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
               <select id="rfqGrade" class="px-3 py-2 rounded-lg border border-slate-300 bg-white"><option value="Pharma Grade">Pharma Grade</option><option value="Food Grade">Food Grade</option><option value="Cosmetic Grade">Cosmetic Grade</option></select>
               <input id="rfqQty" type="number" min="1" value="10" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
-              <input id="rfqDeadline" type="date" value="2027-01-15" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
+              <input id="rfqDeadline" type="date" class="px-3 py-2 rounded-lg border border-slate-300 bg-white" />
               <button type="button" onclick="submitBuyerRfq()" class="py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold">+ Gửi RFQ tới các NCC</button>
             </div>
           </div>
@@ -647,195 +600,19 @@
 
   <div id="toast" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 z-[70] bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold max-w-sm"></div>
 
+  <script type="module" src="./biosource-client.js"></script>
   <script>
-    const STORAGE_KEY = 'biosource_vn_state_v8_8';
     const PO_STAGES = ['Đã yêu cầu mua', 'Đang làm hợp đồng', 'Đang vận chuyển', 'Đã nhận hàng', 'Đã hủy đơn hàng'];
     const PO_CANCELLED_IDX = 4;
-    const POOL_STAGES = ['Đang gom', 'Đủ MOQ', 'Chốt PO'];
+    const POOL_STAGES = ['Đang gom', 'Đã chốt', 'Đã hủy'];
     const SAMPLE_STAGES = ['Đang chờ NCC xác nhận', 'Đang gửi mẫu', 'Đã nhận mẫu', 'Từ chối cung cấp mẫu (Đã hủy)'];
     const SAMPLE_CANCELLED_IDX = 3;
 
-    const DEFAULT_USERS = [
-      { email: 'buyer@ankhang.vn', pass: '123456', role: 'buyer', kybStatus: 'verified', tax: '0311223344', company: 'Nhà máy Dược Mỹ phẩm An Khang', name: 'Trần Quốc Bảo', phone: '0908 112 233', address: 'Lô B4, KCN Tân Bình, TP. HCM' },
-      { email: 'buyer.pending@demo.vn', pass: '123456', role: 'buyer', kybStatus: 'pending', tax: '0319998877', company: 'Xưởng Mỹ phẩm Hoa Sen (Chưa duyệt)', name: 'Lê Minh Thư', phone: '0901 234 567', address: 'KCN Sóng Thần, Bình Dương' },
-      { email: 'sales@saigonchempharm.vn', pass: '123456', role: 'supplier', tax: '0314556677', company: 'Saigon ChemPharm Import Co., Ltd', name: 'Phạm Thu Hà', phone: '0903 888 999', address: 'Q.7, TP. HCM' },
-      { email: 'sales@duocphucthai.vn', pass: '123456', role: 'supplier', tax: '0103906607', company: 'Công ty CP Dược Phúc Thái', name: 'Đinh Quang Hoàn', phone: '0368 255 979', address: 'Lô CN10, KCN Phú Nghĩa, Hà Nội' },
-      { email: 'sales@vietbio.vn', pass: '123456', role: 'supplier', tax: '0315998811', company: 'VietBio Ingredients JSC', name: 'Đặng Minh Tuấn', phone: '0988 222 333', address: 'KCN Tân Tạo, TP. HCM' }
-    ];
-
-    const SUPPLIERS_DB = {
-      'Công ty CP Dược Phúc Thái': { tax: '0103906607', license: 'Tự CB: 62/PT/2026 • Eurofins VILAS 238', rep: 'Đinh Quang Hoàn (TGĐ)', phone: '0368 255 979', email: 'sales@duocphucthai.vn', address: 'Lô CN10, KCN Phú Nghĩa, Xã Phú Nghĩa, TP. Hà Nội' },
-      'Công ty CP Green Advanced Solutions': { tax: '1101988221', license: 'GPKD • Tự CB 03/GRAS/2024', rep: 'Lê Hoàng Nam', phone: '0912 345 678', email: 'nam.le@greenadvanced.vn', address: 'KCN Đức Hòa, Long An / TP. HCM' },
-      'Apollo Ingredients (India)': { tax: 'IN-27AABCA1234', license: 'USP 36 • ISO 22000', rep: 'Rajesh Kumar', phone: '+91 22 4000 1234', email: 'sales@apolloingredients.in', address: 'Mumbai, India / Kho HCM' },
-      'Saigon ChemPharm Import Co., Ltd': { tax: '0314556677', license: 'GSP/GDP • ISO', rep: 'Phạm Thu Hà', phone: '0903 888 999', email: 'ha.pham@saigonchempharm.vn', address: 'Q.7, TP. HCM' },
-      'VietBio Ingredients JSC': { tax: '0315998811', license: 'GMP • ISO 22000', rep: 'Đặng Minh Tuấn', phone: '0988 222 333', email: 'tuan.dang@vietbio.vn', address: 'KCN Tân Tạo, TP. HCM' },
-      'Hanoi PharmaSource Co., Ltd': { tax: '0108776655', license: 'GSP/GDP • BP/USP', rep: 'Nguyễn Thị Lan', phone: '0904 111 222', email: 'lan.nguyen@hanoipharmasource.vn', address: 'Q. Thanh Xuân, Hà Nội' },
-      'Mekong BioExtract Ltd': { tax: '1801556677', license: 'ISO 22000 • HACCP', rep: 'Võ Thị Mai', phone: '0939 777 888', email: 'mai.vo@mekongbioextract.vn', address: 'TP. Cần Thơ' }
-    };
-
-    const DEFAULT_PRODUCTS = [
-      {
-        id: 'malto-de1012', code: 'MD', badgeColor: 'bg-emerald-700', name: 'Maltodextrin DE10-12', sci: 'Maltodextrin (DE 10-12%)', vi: 'Nguyên liệu thực phẩm Maltodextrin DE10-12 (Dược Phúc Thái)',
-        cas: '9050-36-6', qualityGrade: 'Food Grade', standards: ['ISO', 'GMP'], priceVnd: null, moq: '25 kg', trend: 'NEW', paymentTerms: 'Net 30',
-        delivery: '2–3 Days (Hà Nội)', supplier: 'Công ty CP Dược Phúc Thái', inStockLocal: true, poolCurrent: 0, poolTarget: 25, sampleAvailable: true,
-        assay: 'DE 10–12% (Heilongjiang Dragon Phoenix, China)', heavyMetals: 'Cd, As, Pb, Hg: Không phát hiện (AOAC 2015.01)', micro: 'Salmonella, E.coli, Nấm men/mốc, TPC: Không phát hiện (LOD=10)',
-        docs: [
-          { name: '62.PT.2026_TuCongBo.pdf', label: 'Bản Tự Công Bố 62/PT/2026 (24/04/2026)', lotNo: 'HJ20251018', expiryDate: '2027-04-24' },
-          { name: 'Eurofins_AR-26-VD-095647-01.pdf', label: 'Phiếu Kiểm Nghiệm Eurofins VILAS 238', lotNo: 'HJ20251018', expiryDate: '2027-06-30' },
-          { name: 'NhanPhu_Maltodextrin_DE10-12.pdf', label: 'Nhãn phụ & Mẫu nhãn 25kg/bao (Halal)', lotNo: 'HJ20251018', expiryDate: '2028-01-01' }
-        ],
-        keywords: ['maltodextrin', 'de10-12', 'nguyen lieu thuc pham', 'duoc phuc thai', '9050-36-6', 'bot bap']
-      },
-      {
-        id: 'ye-pc605l', code: 'YE', badgeColor: 'bg-amber-600', name: 'Yeast Extract PC605L', sci: 'Saccharomyces cerevisiae Extract', vi: 'Cao men bia / Chiết xuất nấm men PC605L',
-        cas: '8013-01-2', qualityGrade: 'Food Grade', standards: ['GB/T', 'ISO', 'GMP'], priceVnd: 285000, moq: '20 kg', trend: '-1.8%', paymentTerms: 'Net 30',
-        delivery: '2–3 Days (Long An / HCM)', supplier: 'Công ty CP Green Advanced Solutions', inStockLocal: true, poolCurrent: 16, poolTarget: 20, sampleAvailable: true,
-        assay: 'Total Nitrogen ≥ 8.0% | Actual: 11.8%', heavyMetals: 'Pb < 2 ppm | As < 2 ppm | Hg ≤ 0.05', micro: 'TPC < 10 CFU/g | Coliform < 0.3 MPN/g',
-        docs: [
-          { name: 'COA_PC605L_2026032701B2.pdf', label: 'CoA Angel Yeast (Lot 2026032701B2)', lotNo: '2026032701B2', expiryDate: '2027-01-20' },
-          { name: 'TuCongBo_03_GRAS_2024.pdf', label: 'Bản Tự Công Bố 03/GRAS/2024', lotNo: '2026032701B2', expiryDate: '2027-12-31' },
-          { name: 'VILAS357_HoanVu_241209023.pdf', label: 'Phiếu Kiểm Nghiệm VILAS 357', lotNo: '2026032701B2', expiryDate: '2027-08-15' }
-        ],
-        keywords: ['cao men bia', 'nam men', 'yeast extract', 'thuc pham', 'tpcn', '8013-01-2']
-      },
-      {
-        id: 'nc-20', code: 'NC20', badgeColor: 'bg-orange-500', name: 'Nano Curcumin 20%', sci: 'Curcuma longa Rhizome Extract', vi: 'Nano Curcumin 20% (So sánh 4 NCC Việt Nam)',
-        cas: '458-37-7', qualityGrade: 'Food Grade', standards: ['USP', 'GMP', 'ISO'], priceVnd: 788000, moq: '1 kg', trend: '-3.2%', paymentTerms: 'Net 30',
-        delivery: '2–3 Days (HCM / HN)', supplier: 'Saigon ChemPharm Import Co., Ltd', inStockLocal: true, poolCurrent: 17, poolTarget: 25, sampleAvailable: true,
-        assay: 'Total Curcuminoids ≥ 20.25% (HPLC)', heavyMetals: 'Pb, As, Cd, Hg < 0.05 ppm', micro: 'TPC < 10.000 CFU/g | Absent E.coli',
-        docs: [{ name: 'COA_NanoCurcumin20_SaigonChemPharm.pdf', label: 'CoA Nano Curcumin 20%', lotNo: 'NC-2609A', expiryDate: '2027-09-01' }],
-        competingOffers: [
-          { supplier: 'Saigon ChemPharm Import Co., Ltd', grade: 'Food Grade', paymentTerms: 'Net 30', lotNo: 'NC-2609A', expiryDate: '2027-09-01', priceVnd: 1068000, moq: '1 kg', std: 'USP 36 / ISO 22000', assay: '20.25%', delivery: '2–3 Days (HCM)', docName: 'COA_NanoCurcumin20_SaigonChemPharm.pdf', docLabel: 'CoA Saigon ChemPharm' },
-          { supplier: 'VietBio Ingredients JSC', grade: 'Food Grade', paymentTerms: 'Net 45', lotNo: 'VB-2610B', expiryDate: '2027-10-15', priceVnd: 1233000, moq: '5 kg', std: 'USP / Non-GMO', assay: '20.62%', delivery: '2–4 Days (HCM)', docName: 'COA_NanoCurcumin20_VietBio.pdf', docLabel: 'CoA VietBio' },
-          { supplier: 'Hanoi PharmaSource Co., Ltd', grade: 'Food Grade', paymentTerms: 'Net 60', lotNo: 'HP-2608C', expiryDate: '2027-02-10', priceVnd: 1144000, moq: '1 kg', std: 'GMP / ISO 22000', assay: '≥ 20.0%', delivery: '2–3 Days (HN)', docName: 'Spec_NanoCurcumin20_HanoiPharma.pdf', docLabel: 'Spec Hanoi PharmaSource' },
-          { supplier: 'Công ty CP Dược Phúc Thái', grade: 'Food Grade', paymentTerms: 'Net 30', lotNo: 'PT-2611D', expiryDate: '2028-01-12', priceVnd: 788000, moq: '25 kg', std: 'ISO / GMP (CWS-10)', assay: '18.50%', delivery: '2–3 Days (HN)', docName: 'TuCongBo_NanoCurcumin20_PhucThai.pdf', docLabel: 'Tự công bố Dược Phúc Thái' }
-        ],
-        keywords: ['nghe', 'curcumin', 'nano curcumin', 'da day', 'khang viem', '458-37-7']
-      },
-      {
-        id: 'nia-b3', code: 'B3', badgeColor: 'bg-sky-600', name: 'Niacinamide (Vitamin B3)', sci: 'Nicotinamide', vi: 'Vitamin B3 / Niacinamide trắng da',
-        cas: '98-92-0', qualityGrade: 'Cosmetic Grade', standards: ['USP', 'BP', 'GMP', 'GSP/GDP'], priceVnd: 369000, moq: '1 kg', trend: '-2.1%', paymentTerms: 'Net 30',
-        delivery: 'Same-day / 24h (HCM)', supplier: 'Saigon ChemPharm Import Co., Ltd', inStockLocal: true, poolCurrent: 18, poolTarget: 25, sampleAvailable: true,
-        assay: '99.8% (Titration / USP)', heavyMetals: 'Pb < 1 ppm | As < 1 ppm', micro: 'TPC < 100 CFU/g',
-        docs: [
-          { name: 'COA_Niacinamide_USP.pdf', label: 'CoA Niacinamide USP', lotNo: 'NIA-2605', expiryDate: '2027-01-18' },
-          { name: 'MSDS_Niacinamide.pdf', label: 'MSDS', lotNo: 'NIA-2605', expiryDate: '2028-05-01' }
-        ],
-        keywords: ['trang da', 'niacinamide', 'vitamin b3', 'my pham', 'duoc dung', '98-92-0']
-      },
-      {
-        id: 'ha-01', code: 'HA', badgeColor: 'bg-purple-600', name: 'Sodium Hyaluronate (HA)', sci: 'Sodium Hyaluronate', vi: 'Acid Hyaluronic dưỡng ẩm',
-        cas: '9067-32-7', qualityGrade: 'Cosmetic Grade', standards: ['ISO', 'GMP', 'USP'], priceVnd: 4703000, moq: '10 g', trend: '+0.8%', paymentTerms: 'Net 45',
-        delivery: '24h (HCM/HN)', supplier: 'VietBio Ingredients JSC', inStockLocal: true, poolCurrent: 12, poolTarget: 25, sampleAvailable: true,
-        assay: '95.4% Glucuronic Acid', heavyMetals: 'Total < 10 ppm', micro: 'TPC < 100 CFU/g',
-        docs: [{ name: 'COA_HA_1.2MDa.pdf', label: 'CoA HA 1.2 MDa', lotNo: 'HA-1226', expiryDate: '2027-12-01' }],
-        keywords: ['duong am', 'ha', 'hyaluronic', 'cap am', 'chong lao hoa', '9067-32-7']
-      },
-      {
-        id: 'para-dc', code: 'PA', badgeColor: 'bg-indigo-600', name: 'Paracetamol (Acetaminophen) DC', sci: 'N-(4-hydroxyphenyl)acetamide', vi: 'Paracetamol hạ sốt, giảm đau',
-        cas: '103-90-2', qualityGrade: 'Pharma Grade', standards: ['BP', 'USP', 'GMP', 'GSP/GDP'], priceVnd: 214000, moq: '25 kg', trend: '-0.9%', paymentTerms: 'Net 60',
-        delivery: '2–3 Days (HN/HCM)', supplier: 'Hanoi PharmaSource Co., Ltd', inStockLocal: true, poolCurrent: 21, poolTarget: 25, sampleAvailable: true,
-        assay: '99.9% (BP 2023)', heavyMetals: 'Pb < 1 ppm | Pass', micro: 'TPC < 100 CFU/g',
-        docs: [{ name: 'COA_Paracetamol_BP.pdf', label: 'CoA Paracetamol BP', lotNo: 'PA-2607', expiryDate: '2027-07-30' }],
-        keywords: ['ha sot', 'giam dau', 'paracetamol', 'duoc pham', '103-90-2']
-      },
-      {
-        id: 'arb-99', code: 'AA', badgeColor: 'bg-pink-600', name: 'Alpha-Arbutin 99%', sci: '4-Hydroxyphenyl-alpha-D-glucopyranoside', vi: 'Alpha-Arbutin trắng da, mờ thâm',
-        cas: '84380-01-8', qualityGrade: 'Cosmetic Grade', standards: ['ISO', 'GMP'], priceVnd: 2161000, moq: '10 g', trend: '-1.5%', paymentTerms: 'COD',
-        delivery: '3–5 Days (HCM)', supplier: 'VietBio Ingredients JSC', inStockLocal: false, poolCurrent: 14, poolTarget: 25, sampleAvailable: true,
-        assay: '99.6% (HPLC)', heavyMetals: 'Pb < 2 ppm | As < 1 ppm', micro: 'TPC < 100 CFU/g',
-        docs: [{ name: 'COA_AlphaArbutin_99.pdf', label: 'CoA Alpha-Arbutin', lotNo: 'AA-2611', expiryDate: '2027-11-20' }],
-        keywords: ['trang da', 'mo tham', 'alpha arbutin', 'nam', '84380-01-8']
-      },
-      {
-        id: 'cham-ext', code: 'CM', badgeColor: 'bg-emerald-600', name: 'Chamomile Extract (Bisabolol)', sci: 'Chamomilla recutita Flower Extract', vi: 'Chiết xuất Cúc La Mã làm dịu da',
-        cas: '84082-60-0', qualityGrade: 'Cosmetic Grade', standards: ['ISO', 'GMP'], priceVnd: 966000, moq: '100 ml', trend: '+1.2%', paymentTerms: 'Net 30',
-        delivery: '2–3 Days (HCM)', supplier: 'Mekong BioExtract Ltd', inStockLocal: true, poolCurrent: 25, poolTarget: 25, sampleAvailable: true,
-        assay: 'α-Bisabolol ≥ 0.8%', heavyMetals: 'Pb < 1 ppm | As < 0.5 ppm', micro: 'TPC < 500 CFU/g',
-        docs: [{ name: 'COA_Chamomile_Bisabolol.pdf', label: 'CoA Cúc La Mã', lotNo: 'CM-2609', expiryDate: '2027-09-15' }],
-        keywords: ['cuc la ma', 'lam diu', 'chamomile', 'bisabolol', '84082-60-0', 'tinh dau']
-      },
-      {
-        id: 'vitc-l', code: 'VC', badgeColor: 'bg-amber-500', name: 'L-Ascorbic Acid (Vitamin C)', sci: 'Ascorbic Acid', vi: 'Vitamin C chống oxy hóa, tăng đề kháng',
-        cas: '50-81-7', qualityGrade: 'Food Grade', standards: ['USP', 'BP', 'GMP', 'ISO'], priceVnd: 173000, moq: '5 kg', trend: '-4.0%', paymentTerms: 'Net 30',
-        delivery: 'Same-day (HCM/HN)', supplier: 'Saigon ChemPharm Import Co., Ltd', inStockLocal: true, poolCurrent: 20, poolTarget: 25, sampleAvailable: true,
-        assay: '99.7% (USP)', heavyMetals: 'Pb < 2 ppm', micro: 'TPC < 100 CFU/g',
-        docs: [{ name: 'COA_VitaminC_USP.pdf', label: 'CoA Vitamin C USP', lotNo: 'VC-2610', expiryDate: '2027-10-10' }],
-        keywords: ['vitamin c', 'tang de khang', 'chong oxy hoa', 'ascorbic', '50-81-7']
-      },
-      {
-        id: 'egcg-50', code: 'GT', badgeColor: 'bg-teal-600', name: 'Green Tea Extract (EGCG 50%)', sci: 'Camellia sinensis Leaf Extract', vi: 'Chiết xuất Trà xanh chống lão hóa',
-        cas: '989-51-5', qualityGrade: 'Food Grade', standards: ['ISO', 'GMP'], priceVnd: 1373000, moq: '1 kg', trend: '0.0%', paymentTerms: 'Net 45',
-        delivery: '4–6 Days (Import)', supplier: 'Mekong BioExtract Ltd', inStockLocal: false, poolCurrent: 10, poolTarget: 25, sampleAvailable: true,
-        assay: 'EGCG 51.2% (HPLC)', heavyMetals: 'Pb < 1 ppm | As < 1 ppm', micro: 'TPC < 1.000 CFU/g',
-        docs: [{ name: 'COA_GreenTea_EGCG50.pdf', label: 'CoA EGCG 50%', lotNo: 'GT-2606', expiryDate: '2027-06-01' }],
-        keywords: ['tra xanh', 'egcg', 'chong lao hoa', '989-51-5']
-      },
-      {
-        id: 'mcc-102', code: 'MC', badgeColor: 'bg-slate-600', name: 'Microcrystalline Cellulose (MCC 102)', sci: 'Cellulose', vi: 'Tá dược dập thẳng MCC 102',
-        cas: '9004-34-6', qualityGrade: 'Pharma Grade', standards: ['USP', 'BP', 'GMP', 'GSP/GDP'], priceVnd: 107000, moq: '20 kg', trend: '-0.5%', paymentTerms: 'Net 60',
-        delivery: '24h (HCM/HN)', supplier: 'Hanoi PharmaSource Co., Ltd', inStockLocal: true, poolCurrent: 25, poolTarget: 25, sampleAvailable: false,
-        assay: 'LOD ≤ 5.0% | pH 5.0–7.5', heavyMetals: 'Total < 10 ppm', micro: 'TPC < 1.000 CFU/g',
-        docs: [{ name: 'COA_MCC102_USP.pdf', label: 'CoA MCC 102', lotNo: 'MC-2608', expiryDate: '2028-08-01' }],
-        keywords: ['ta duoc', 'mcc', 'cellulose', 'dap vien', '9004-34-6']
-      },
-      {
-        id: 'pant-b5', code: 'B5', badgeColor: 'bg-cyan-600', name: 'D-Panthenol 75% (Pro-Vitamin B5)', sci: 'Panthenol', vi: 'Vitamin B5 phục hồi da',
-        cas: '81-13-0', qualityGrade: 'Cosmetic Grade', standards: ['USP', 'ISO', 'GMP'], priceVnd: 750000, moq: '1 kg', trend: '+0.4%', paymentTerms: 'Net 45',
-        delivery: '2–3 Days (HCM)', supplier: 'Saigon ChemPharm Import Co., Ltd', inStockLocal: true, poolCurrent: 19, poolTarget: 25, sampleAvailable: true,
-        assay: '75.8% (HPLC)', heavyMetals: 'Total < 10 ppm', micro: 'TPC < 100 CFU/g',
-        docs: [{ name: 'COA_Panthenol75.pdf', label: 'CoA D-Panthenol 75%', lotNo: 'B5-2609', expiryDate: '2027-09-20' }],
-        keywords: ['phuc hoi', 'vitamin b5', 'panthenol', 'lam diu', '81-13-0']
-      },
-      {
-        id: 'glut-98', code: 'GL', badgeColor: 'bg-violet-600', name: 'L-Glutathione Reduced 98%', sci: 'Glutathione', vi: 'Glutathione trắng da, giải độc gan',
-        cas: '70-18-8', qualityGrade: 'Food Grade', standards: ['USP', 'GMP', 'ISO'], priceVnd: 1850000, moq: '10 g', trend: 'RFQ', paymentTerms: 'COD',
-        delivery: '5–7 Days (Import)', supplier: 'VietBio Ingredients JSC', inStockLocal: false, poolCurrent: 8, poolTarget: 25, sampleAvailable: true,
-        assay: '98.5% (HPLC)', heavyMetals: 'Pb < 1 ppm | As < 0.5 ppm', micro: 'TPC < 100 CFU/g',
-        docs: [{ name: 'COA_Glutathione_98.pdf', label: 'CoA L-Glutathione 98%', lotNo: 'GL-2610', expiryDate: '2027-10-30' }],
-        keywords: ['trang da', 'giai doc gan', 'glutathione', '70-18-8']
-      },
-      {
-        id: 'lavender-eo', code: 'EO', badgeColor: 'bg-fuchsia-600', name: 'Lavender Essential Oil', sci: 'Lavandula angustifolia Oil', vi: 'Tinh dầu Oải Hương thiên nhiên',
-        cas: '8000-28-0', qualityGrade: 'Cosmetic Grade', standards: ['ISO', 'GMP'], priceVnd: 1576000, moq: '100 ml', trend: 'NEW', paymentTerms: 'Net 30',
-        delivery: '2–3 Days (HCM)', supplier: 'Mekong BioExtract Ltd', inStockLocal: true, poolCurrent: 0, poolTarget: 25, sampleAvailable: true,
-        assay: 'Linalool 32.4% | Linalyl Acetate 38.1%', heavyMetals: 'Pass (GC-MS)', micro: 'Pass',
-        docs: [{ name: 'COA_Lavender_EO.pdf', label: 'CoA & GC-MS Tinh dầu Oải Hương', lotNo: 'EO-2611', expiryDate: '2027-11-15' }],
-        keywords: ['tinh dau', 'oai huong', 'huong lieu', 'lavender', '100ml', '8000-28-0']
-      },
-      {
-        id: 'sugar-re', code: 'DU', badgeColor: 'bg-stone-600', name: 'Refined Sugar (Đường RE)', sci: 'Sucrose', vi: 'Đường tinh luyện RE Biên Hòa (Thực phẩm / Dược)',
-        cas: '57-50-1', qualityGrade: 'Food Grade', standards: ['ISO', 'GMP'], priceVnd: 24000, moq: '100 kg', trend: '+0.2%', paymentTerms: 'Net 30',
-        delivery: '1–2 Days (HCM / HN)', supplier: 'Công ty CP Green Advanced Solutions', inStockLocal: true, poolCurrent: 0, poolTarget: 100, sampleAvailable: false,
-        assay: 'Pol ≥ 99.8% | Độ ẩm ≤ 0.05%', heavyMetals: 'Pass (QCVN 8-2)', micro: 'Pass',
-        docs: [{ name: 'COA_DuongRE.pdf', label: 'CoA Đường tinh luyện RE', lotNo: 'RE-2612', expiryDate: '2028-12-01' }],
-        keywords: ['duong', 'sucrose', 'duong tinh luyen', '100kg', '57-50-1']
-      }
-    ];
-
-    const DEFAULT_PO_ORDERS = [
-      { poCode: 'PO-2026-845', buyerCompany: 'Công ty CP TPCN Việt Pharma', name: 'Nano Curcumin 20%', cas: '458-37-7', supplier: 'Apollo Ingredients (India)', qtyKg: '5 kg', stageIdx: 1, eta: 'Đang soạn hợp đồng nguyên tắc', note: 'Xuất VAT', cancelReason: '', logs: [{ by: 'Buyer', action: 'Đã yêu cầu mua', at: '2026-12-27 09:15' }, { by: 'Supplier', action: 'Đang làm hợp đồng', at: '2026-12-28 14:20' }] },
-      { poCode: 'PO-2026-812', buyerCompany: 'Nhà máy Mỹ phẩm Lotus Lab', name: 'Sodium Hyaluronate (HA)', cas: '9067-32-7', supplier: 'VietBio Ingredients JSC', qtyKg: '2 kg', stageIdx: 2, eta: 'Đang vận chuyển — dự kiến 02/01/2027', note: 'Kèm CoA lô mới', cancelReason: '', logs: [{ by: 'Buyer', action: 'Đã yêu cầu mua', at: '2026-12-24 10:00' }, { by: 'Supplier', action: 'Đang vận chuyển', at: '2026-12-28 08:45' }] },
-      { poCode: 'PO-2026-790', buyerCompany: 'Nhà máy Dược Mỹ phẩm An Khang', name: 'Yeast Extract PC605L', cas: '8013-01-2', supplier: 'Công ty CP Green Advanced Solutions', qtyKg: '20 kg', stageIdx: 3, eta: 'Hoàn thành ngày 26/12/2026', note: 'Đã kiểm nhập QC', cancelReason: '', receivedDate: '2026-12-26', logs: [{ by: 'Buyer', action: 'Xác nhận đã nhận hàng', at: '2026-12-26 16:30' }] }
-    ];
-
-    const DEFAULT_POOLS = [
-      { poolCode: 'POOL-851', buyerCompany: 'Nhà máy Dược Mỹ phẩm An Khang', name: 'Niacinamide (Vitamin B3)', cas: '98-92-0', supplier: 'Saigon ChemPharm Import Co., Ltd', qtyKg: '3 kg', poolProgress: '22/25 kg', stageIdx: 0, note: 'Gom lô cùng nhà máy Q.7', logs: [{ by: 'Buyer', action: 'Tham gia Pool (Đang gom)', at: '2026-12-28 11:00' }] }
-    ];
-
-    const DEFAULT_RFQS = [
-      { id: 'RFQ-104', name: 'Bakuchiol 99% (Natural Retinol)', cas: '10309-37-2', grade: 'Cosmetic Grade', qtyKg: 5, deadline: '2027-01-10', quotesCount: 2, status: 'Đang nhận báo giá' }
-    ];
-
-    const DEFAULT_SAMPLES = [
-      { id: 'SMP-204', buyerCompany: 'Nhà máy Dược Mỹ phẩm An Khang', supplier: 'Saigon ChemPharm Import Co., Ltd', name: 'Nano Curcumin 20%', recipient: 'Nguyễn Lan Hương (R&D)', phone: '0908 112 233', address: 'Lô B4, KCN Tân Bình, TP. HCM', note: 'Xin mẫu 50g kèm CoA lô mới', stageIdx: 1, cancelReason: '', date: '28/12/2026' }
-    ];
-
-    // STATE WITH LOCALSTORAGE PERSISTENCE
-    let USERS_DB = [], PRODUCTS = [], BUYER_ORDERS = [], BUYER_POOLS = [], BUYER_RFQS = [], SAMPLE_REQUESTS = [];
+    // Application data is loaded from Supabase; production catalog starts empty.
+    let PRODUCTS = [], BUYER_ORDERS = [], BUYER_POOLS = [], BUYER_RFQS = [], SAMPLE_REQUESTS = [];
     let supplierStep = 1, supDashGradeFilter = 'ALL', currentUser = null, selectedAuthRole = 'buyer';
-    let pendingSample = { name: '', supplier: '', email: 'sales@biosource.vn', cas: '—' }, pendingPurchase = {}, pendingPool = {}, rfqCoaFiles = {};
-    let pendingCancel = null;
+    let pendingSample = {}, pendingPurchase = {}, pendingPool = {};
+    let pendingCancel = null, apiInitialized = false;
 
     function nowStamp() {
       const d = new Date();
@@ -845,7 +622,6 @@
     function isBuyerRole() { return !!(currentUser && currentUser.role === 'buyer'); }
     function isVerifiedBuyer() { return !!(isBuyerRole() && currentUser.kybStatus === 'verified'); }
     function isSupplierRole() { return !!(currentUser && currentUser.role === 'supplier'); }
-    function normalizeText(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
     function calcMedian(arr) {
       if (!arr.length) return null;
       const sorted = [...arr].sort((a, b) => a - b);
@@ -855,8 +631,7 @@
     function findSupplierForProductName(productName) {
       const cleanName = String(productName || '').split(' — ')[0].trim().toLowerCase();
       const p = PRODUCTS.find(x => x.name.toLowerCase() === cleanName);
-      if (p) return { supplier: p.supplier, cas: p.cas || '—' };
-      return { supplier: 'Công ty CP Dược Phúc Thái', cas: '—' };
+      return { supplier: p?.supplier || '', supplierOrgId: p?.supplierOrgId || '', productId: p?.id || '', cas: p?.cas || '—' };
     }
     function isOwnProduct(p) {
       if (!isSupplierRole()) return false;
@@ -873,10 +648,6 @@
       if (!isSupplierRole()) return PRODUCTS;
       return PRODUCTS.filter(p => isOwnProduct(p));
     }
-    function quickFillLogin(email) {
-      document.getElementById('loginEmail').value = email;
-      document.getElementById('loginPass').value = '123456';
-    }
     function syncSupplierCardButtons() {
       const seller = isSupplierRole();
       document.querySelectorAll('.buyer-action-btn').forEach(btn => btn.classList.toggle('hidden', seller));
@@ -891,38 +662,68 @@
       return Math.ceil((new Date(dateStr) - new Date()) / 86400000);
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ USERS_DB, PRODUCTS, BUYER_ORDERS, BUYER_POOLS, BUYER_RFQS, SAMPLE_REQUESTS, currentUserEmail: currentUser ? currentUser.email : null }));
-      } catch (e) {}
+    function setBackendStatus(message, kind = 'info') {
+      const el = document.getElementById('backendStatus');
+      el.innerText = message;
+      el.className = `mb-3 px-4 py-3 rounded-xl border text-sm ${kind === 'error'
+        ? 'bg-rose-50 border-rose-200 text-rose-900'
+        : kind === 'success' ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
+          : 'bg-sky-50 border-sky-200 text-sky-900'}`;
     }
-    function loadState() {
+
+    async function refreshSnapshot() {
+      const snapshot = await window.BioSourceAPI.loadSnapshot();
+      currentUser = snapshot.currentUser;
+      PRODUCTS = snapshot.products;
+      BUYER_ORDERS = snapshot.orders;
+      BUYER_POOLS = snapshot.pools;
+      BUYER_RFQS = snapshot.rfqs;
+      SAMPLE_REQUESTS = snapshot.samples;
+      applyUserRoleUI();
+      applyFilters();
+      if (supplierStep === 2) renderSupplierDashboard();
+      if (supplierStep === 4) renderSupplierStep4();
+      return snapshot;
+    }
+
+    async function initializeApplication() {
+      if (apiInitialized || !window.BioSourceAPI) return;
+      apiInitialized = true;
+      if (!window.BioSourceAPI.isConfigured) {
+        const message = window.BioSourceAPI.configurationError
+          ? `Cấu hình Supabase không hợp lệ: ${window.BioSourceAPI.configurationError}`
+          : 'Dịch vụ marketplace chưa được cấu hình. Danh mục sản phẩm sẽ trống; hãy liên hệ quản trị viên để kết nối Supabase.';
+        setBackendStatus(message, 'error');
+        applyUserRoleUI();
+        applyFilters();
+        return;
+      }
+      setBackendStatus('Đang kết nối dịch vụ marketplace…');
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          USERS_DB = parsed.USERS_DB || structuredClone(DEFAULT_USERS);
-          PRODUCTS = parsed.PRODUCTS || structuredClone(DEFAULT_PRODUCTS);
-          BUYER_ORDERS = parsed.BUYER_ORDERS || structuredClone(DEFAULT_PO_ORDERS);
-          BUYER_POOLS = parsed.BUYER_POOLS || structuredClone(DEFAULT_POOLS);
-          BUYER_RFQS = parsed.BUYER_RFQS || structuredClone(DEFAULT_RFQS);
-          SAMPLE_REQUESTS = parsed.SAMPLE_REQUESTS || structuredClone(DEFAULT_SAMPLES);
-          USERS_DB = USERS_DB.map(u => {
-            if (u.role === 'buyer' && !u.kybStatus) {
-              return { ...u, kybStatus: u.email === 'buyer@ankhang.vn' ? 'verified' : 'pending' };
-            }
-            return u;
-          });
-          currentUser = parsed.currentUserEmail ? (USERS_DB.find(u => u.email === parsed.currentUserEmail) || null) : null;
-          return;
-        }
-      } catch (e) {}
-      USERS_DB = structuredClone(DEFAULT_USERS);
-      PRODUCTS = structuredClone(DEFAULT_PRODUCTS);
-      BUYER_ORDERS = structuredClone(DEFAULT_PO_ORDERS);
-      BUYER_POOLS = structuredClone(DEFAULT_POOLS);
-      BUYER_RFQS = structuredClone(DEFAULT_RFQS);
-      SAMPLE_REQUESTS = structuredClone(DEFAULT_SAMPLES);
+        await refreshSnapshot();
+        setBackendStatus('Đã kết nối với dịch vụ marketplace.', 'success');
+      } catch (error) {
+        setBackendStatus(`Không thể tải dữ liệu marketplace: ${error.message}`, 'error');
+      }
+    }
+
+    async function performApiAction(action, successMessage) {
+      let result;
+      try {
+        result = await action();
+      } catch (error) {
+        showToast(`Không thể hoàn tất: ${error.message}`);
+        return null;
+      }
+      try {
+        await refreshSnapshot();
+      } catch (error) {
+        setBackendStatus(`Thao tác đã được gửi nhưng không thể làm mới dữ liệu: ${error.message}`, 'error');
+        showToast('Thao tác đã được lưu; không thể làm mới dữ liệu. Tải lại trang để kiểm tra.');
+        return result;
+      }
+      if (successMessage) showToast(successMessage);
+      return result;
     }
 
     function showToast(msg) {
@@ -966,28 +767,36 @@
         if (!p) return;
         if (btn.dataset.closeDetail === '1') closeModal('detailModal');
         let supName = p.supplier;
-        if (offerIdx !== null && p.competingOffers?.[offerIdx]) supName = p.competingOffers[offerIdx].supplier;
-        requestSample(p.name, supName, p.cas);
+        let supplierOrgId = p.supplierOrgId;
+        if (offerIdx !== null && p.competingOffers?.[offerIdx]) {
+          supName = p.competingOffers[offerIdx].supplier;
+          supplierOrgId = p.competingOffers[offerIdx].supplierOrgId;
+        }
+        requestSample(p.name, supName, p.cas, p.id, supplierOrgId);
       } else if (action === 'open-purchase') {
         const p = PRODUCTS.find(x => x.id === prodId);
         if (!p) return;
         if (btn.dataset.closeDetail === '1') closeModal('detailModal');
-        let supName = p.supplier, moq = p.moq || '1 kg';
+        let offer = p.competingOffers?.[0] || null;
         if (offerIdx !== null && p.competingOffers?.[offerIdx]) {
-          supName = p.competingOffers[offerIdx].supplier;
-          moq = p.competingOffers[offerIdx].moq || moq;
+          offer = p.competingOffers[offerIdx];
         }
-        openPurchaseModal(p.name, supName, moq, p.cas);
+        if (!offer?.id) {
+          showToast('Nhà cung cấp chưa đăng báo giá có thể đặt hàng.');
+          return;
+        }
+        openPurchaseModal(p.name, offer.supplier, offer.moq || p.moq, p.cas, p.id, offer.id);
       } else if (action === 'open-pdf') {
         const p = PRODUCTS.find(x => x.id === prodId);
         if (!p) return;
         const offer = offerIdx !== null ? p.competingOffers?.[offerIdx] : null;
         if (offer && docIdx !== null && offer.docs?.[docIdx]) {
-          openPdfPreview(offer.docs[docIdx].label, offer.docs[docIdx].name, p.id, offer.supplier);
+          openPdfPreview(offer.docs[docIdx], p);
         } else if (offer) {
-          openPdfPreview(offer.docLabel || `CoA ${offer.supplier}`, offer.docName || 'CoA.pdf', p.id, offer.supplier);
+          const document = offer.docs?.[0];
+          if (document) openPdfPreview(document, p);
         } else if (docIdx !== null && p.docs?.[docIdx]) {
-          openPdfPreview(p.docs[docIdx].label, p.docs[docIdx].name, p.id, p.supplier);
+          openPdfPreview(p.docs[docIdx], p);
         }
       } else if (action === 'remove-chip') {
         const kind = btn.dataset.chipKind;
@@ -1063,7 +872,7 @@
       if (!list.length) {
         const emptyMessage = PRODUCTS.length
           ? `Không tìm thấy nguyên liệu phù hợp với bộ lọc hiện tại. <button type="button" onclick="resetFilters()" class="text-sky-600 font-bold hover:underline">Đặt lại bộ lọc</button>`
-          : 'Danh mục chưa có nguyên liệu. Nhà cung cấp đã được xác minh có thể đăng sản phẩm đầu tiên.';
+          : 'Danh mục đang trống. Nhà cung cấp cần được duyệt KYB trước khi đăng sản phẩm.';
         document.getElementById('productGrid').innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-slate-500">${emptyMessage}</div>`;
         return;
       }
@@ -1372,57 +1181,30 @@
       document.getElementById('detailModal').classList.remove('hidden');
     }
 
-    function openPdfPreview(label, fileName, prodId, offerSupplier = '') {
-      const p = PRODUCTS.find(x => x.id === prodId) || PRODUCTS[0];
-      const offer = (p.competingOffers || []).find(o => (o.docName === fileName || o.docLabel === label) && (!offerSupplier || o.supplier === offerSupplier));
-      const doc = (p.docs || []).find(d => d.name === fileName) || offer || {};
-      const activeSupplier = offer?.supplier || p.supplier;
-      const activeGrade = offer?.grade || p.qualityGrade;
-      const activeStd = offer?.std || p.standards.join(', ');
-      document.getElementById('pdfPreviewTitle').innerText = label;
-      document.getElementById('pdfPreviewFile').innerText = fileName;
-      document.getElementById('pdfPreviewBody').innerHTML = `
-        <div class="bg-white shadow-md border border-slate-300 rounded-lg p-8 mx-auto max-w-xl text-slate-800 space-y-4">
-          <div class="flex items-start justify-between border-b-2 border-slate-800 pb-3">
-            <div>
-              <div class="text-xs font-extrabold uppercase tracking-wider text-sky-700">CERTIFICATE OF ANALYSIS / REGULATORY DOSSIER</div>
-              <div class="text-lg font-extrabold text-slate-900 mt-1">${escapeHtml(p.name)}</div>
-              <div class="text-xs text-slate-500">CAS: ${escapeHtml(p.cas)} • ${escapeHtml(p.sci)}</div>
-            </div>
-            <div class="text-right text-[10px] font-mono text-slate-500">
-              <div>Lot: ${escapeHtml(doc.lotNo || '—')}</div>
-              <div>Expiry: ${escapeHtml(doc.expiryDate || '—')}</div>
-              <div class="mt-1 inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">VERIFIED</div>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50 p-3 rounded border border-slate-200">
-            <div><span class="text-slate-500">Supplier:</span><div class="font-bold">${escapeHtml(activeSupplier)}</div></div>
-            <div><span class="text-slate-500">Standards:</span><div class="font-bold">${escapeHtml(activeStd)}</div></div>
-            <div><span class="text-slate-500">Quality Grade:</span><div class="font-bold">${escapeHtml(activeGrade)}</div></div>
-            <div><span class="text-slate-500">Document:</span><div class="font-bold">${escapeHtml(label)}</div></div>
-          </div>
-        </div>`;
-      document.getElementById('pdfPreviewModal').classList.remove('hidden');
+    async function openPdfPreview(coaDocument, product) {
+      if (!coaDocument.documentId) {
+        showToast('Tài liệu này chưa được tải lên kho bảo mật.');
+        return;
+      }
+      try {
+        const url = await window.BioSourceAPI.getCoaDownloadUrl(coaDocument.documentId);
+        document.getElementById('pdfPreviewTitle').innerText = 'Tài liệu CoA';
+        document.getElementById('pdfPreviewFile').innerText = coaDocument.name;
+        document.getElementById('pdfPreviewBody').innerHTML = `<iframe title="CoA ${escapeHtml(product.name)}" src="${escapeHtml(url)}" class="w-full h-[70vh] rounded-lg border border-slate-300 bg-white"></iframe>`;
+        document.getElementById('pdfPreviewModal').classList.remove('hidden');
+      } catch (error) {
+        showToast(`Không thể mở tài liệu: ${error.message}`);
+      }
     }
 
     function openSupplierProfile(name) {
-      const info = SUPPLIERS_DB[name] || { tax: 'Đang cập nhật', license: 'GPKD / ISO', rep: 'Phòng Kinh doanh', phone: 'Liên hệ qua sàn', email: 'sales@biosource.vn', address: 'Việt Nam' };
       document.getElementById('supplierProfileContent').innerHTML = `
         <div class="bg-[#131921] text-white px-5 py-4 flex items-center justify-between">
-          <div><div class="text-[10px] uppercase tracking-wider text-cyan-300 font-bold">Verified Supplier Profile</div><h3 class="font-bold text-base mt-0.5">${escapeHtml(name)}</h3></div>
+          <div><div class="text-[10px] uppercase tracking-wider text-cyan-300 font-bold">Supplier Profile</div><h3 class="font-bold text-base mt-0.5">${escapeHtml(name)}</h3></div>
           <button type="button" onclick="closeModal('supplierProfileModal')" class="text-slate-300 hover:text-white text-lg font-bold">✕</button>
         </div>
         <div class="p-5 space-y-3 text-xs">
-          <div class="grid grid-cols-2 gap-3">
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[10px] text-slate-500 uppercase font-bold">Mã số thuế</div><div class="font-mono font-bold text-slate-900 mt-0.5">${escapeHtml(info.tax)}</div></div>
-            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-[10px] text-emerald-700 uppercase font-bold">Giấy phép</div><div class="font-bold text-emerald-900 mt-0.5">${escapeHtml(info.license)}</div></div>
-          </div>
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-            <div><span class="text-slate-500">Sales Rep:</span> <b class="text-slate-900">${escapeHtml(info.rep)}</b></div>
-            <div><span class="text-slate-500">SĐT / Zalo:</span> <b class="text-sky-700">${escapeHtml(info.phone)}</b></div>
-            <div><span class="text-slate-500">Email:</span> <b class="text-emerald-700 font-mono">${escapeHtml(info.email)}</b></div>
-            <div><span class="text-slate-500">Địa chỉ:</span> <b class="text-slate-900">${escapeHtml(info.address)}</b></div>
-          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-800">Thông tin pháp lý và liên hệ của tổ chức không được hiển thị công khai trong danh mục.</div>
           <button type="button" onclick="closeModal('supplierProfileModal')" class="w-full py-2 rounded-lg bg-slate-900 text-white font-bold">Đóng</button>
         </div>`;
       document.getElementById('supplierProfileModal').classList.remove('hidden');
@@ -1464,12 +1246,20 @@
       }
       syncSupplierCardButtons();
     }
-    function loginAccount() {
-      const found = USERS_DB.find(u => u.email === document.getElementById('loginEmail').value.trim().toLowerCase() && u.pass === document.getElementById('loginPass').value);
-      if (!found) { showToast('Sai email hoặc mật khẩu!'); return; }
-      currentUser = found; saveState(); applyUserRoleUI(); applyFilters(); closeModal('authModal'); showToast(`Đã đăng nhập (${found.role})!`);
+    async function loginAccount() {
+      try {
+        await window.BioSourceAPI.signIn(
+          document.getElementById('loginEmail').value.trim().toLowerCase(),
+          document.getElementById('loginPass').value
+        );
+        await refreshSnapshot();
+        closeModal('authModal');
+        showToast('Đăng nhập thành công.');
+      } catch (error) {
+        showToast(`Không thể đăng nhập: ${error.message}`);
+      }
     }
-    function registerAccount() {
+    async function registerAccount() {
       const email = document.getElementById('regEmail').value.trim().toLowerCase();
       const pass = document.getElementById('regPass').value;
       const company = document.getElementById('authCompany').value.trim();
@@ -1481,29 +1271,44 @@
         showToast('Vui lòng điền đầy đủ thông tin (bao gồm MST).');
         return;
       }
-      if (USERS_DB.some(u => u.email.toLowerCase() === email)) {
-        showToast('Email này đã được đăng ký!');
-        return;
+      try {
+        const result = await window.BioSourceAPI.signUp({
+          email,
+          password: pass,
+          role: selectedAuthRole,
+          company,
+          tax,
+          name,
+          phone,
+          address
+        });
+        await refreshSnapshot();
+        closeModal('authModal');
+        showToast(result.requiresEmailConfirmation
+          ? 'Tài khoản đã tạo. Vui lòng xác nhận email trước khi đăng nhập; tổ chức đang chờ KYB.'
+          : 'Tài khoản đã tạo và đang chờ KYB.');
+      } catch (error) {
+        showToast(`Không thể tạo tài khoản: ${error.message}`);
       }
-      let kybStatus = 'pending';
-      if (selectedAuthRole === 'buyer') {
-        const nTax = normalizeText(tax), nPhone = normalizeText(phone), nComp = normalizeText(company);
-        const supMatch = Object.entries(SUPPLIERS_DB).find(([sName, info]) =>
-          (nTax && normalizeText(info.tax) === nTax) || (nPhone && normalizeText(info.phone) === nPhone) || (nComp && normalizeText(sName) === nComp)
-        );
-        if (supMatch) kybStatus = 'flagged';
-      } else {
-        kybStatus = 'verified';
-      }
-      const newUser = { email, pass, role: selectedAuthRole, kybStatus, tax, company, name, phone, address };
-      USERS_DB.push(newUser); currentUser = newUser; saveState(); applyUserRoleUI(); applyFilters(); closeModal('authModal');
-      showToast('Tạo tài khoản thành công!');
     }
-    function logoutUser() { currentUser = null; saveState(); applyUserRoleUI(); applyFilters(); closeModal('authModal'); showToast('Đã đăng xuất.'); }
+    async function logoutUser() {
+      try {
+        await window.BioSourceAPI.signOut();
+        await refreshSnapshot();
+        closeModal('authModal');
+        showToast('Đã đăng xuất.');
+      } catch (error) {
+        showToast(`Không thể đăng xuất: ${error.message}`);
+      }
+    }
 
     // JOIN POOL
     function openPoolModal(productId) {
-      if (currentUser && currentUser.role === 'supplier') { showToast('Tài khoản Supplier không thể tham gia Pool.'); return; }
+      if (!isVerifiedBuyer()) {
+        showToast('Chỉ Buyer đã xác minh KYB mới có thể tham gia Pool.');
+        if (!currentUser) openAuthModal();
+        return;
+      }
       const p = PRODUCTS.find(x => x.id === productId);
       if (!p) return;
       pendingPool = { productId: p.id, productName: p.name, supplier: p.supplier, cas: p.cas, poolCurrent: p.poolCurrent, poolTarget: p.poolTarget };
@@ -1512,190 +1317,109 @@
       document.getElementById('poolProgressText').innerText = `${p.poolCurrent}/${p.poolTarget} kg`;
       document.getElementById('poolQtyKg').value = 1;
       document.getElementById('poolModalConfirmCheck').checked = false;
-      if (currentUser && currentUser.role === 'buyer') {
-        document.getElementById('poolCompany').value = currentUser.company;
-        document.getElementById('poolPhone').value = currentUser.phone;
-        document.getElementById('poolEmail').value = currentUser.email;
-      }
+      document.getElementById('poolBuyerSummary').innerText = `${currentUser.company} • ${currentUser.email}`;
       document.getElementById('poolModal').classList.remove('hidden');
     }
-    function confirmJoinPool() {
+    async function confirmJoinPool() {
       const qty = parseFloat(document.getElementById('poolQtyKg').value);
-      const phone = document.getElementById('poolPhone').value.trim();
-      const company = document.getElementById('poolCompany').value.trim();
-      const email = document.getElementById('poolEmail').value.trim();
       const note = document.getElementById('poolNote').value.trim();
-      if (!qty || qty <= 0 || !phone || !company || !email) { showToast('Vui lòng nhập đầy đủ thông tin bắt buộc!'); return; }
+      if (!qty || qty <= 0) { showToast('Vui lòng nhập số lượng hợp lệ.'); return; }
       if (!document.getElementById('poolModalConfirmCheck').checked) { showToast('Vui lòng tích xác nhận giữ chỗ Pool!'); return; }
-      const p = PRODUCTS.find(x => x.id === pendingPool.productId);
-      if (p) p.poolCurrent = Math.min(p.poolTarget, p.poolCurrent + qty);
-      BUYER_POOLS.unshift({
-        poolCode: 'POOL-' + Math.floor(200 + Math.random() * 700),
-        buyerCompany: company, name: pendingPool.productName, cas: pendingPool.cas,
-        supplier: pendingPool.supplier, qtyKg: `${qty} kg`,
-        poolProgress: p ? `${p.poolCurrent}/${p.poolTarget} kg` : `${qty}/25 kg`,
-        stageIdx: p && p.poolCurrent >= p.poolTarget ? 1 : 0, note,
-        logs: [{ by: 'Buyer', action: `Tham gia Pool ${qty} kg`, at: nowStamp() }]
-      });
-      saveState(); closeModal('poolModal'); document.getElementById('poolNote').value = ''; applyFilters();
-      showToast(`Đã Join Pool ${qty} kg "${pendingPool.productName}"!`);
+      const result = await performApiAction(
+        () => window.BioSourceAPI.joinPool({
+          productId: pendingPool.productId,
+          quantity: `${qty} kg`,
+          targetQuantity: pendingPool.poolTarget,
+          quantityUnit: 'kg',
+          note
+        }),
+        `Đã tham gia Pool "${pendingPool.productName}".`
+      );
+      if (result) {
+        closeModal('poolModal');
+        document.getElementById('poolNote').value = '';
+      }
     }
 
-    // SAMPLE REQUEST + EMAIL DRAFT
-    function requestSample(name, supplier = '', cas = '') {
-      if (isSupplierRole()) { showToast('Tài khoản Nhà cung cấp (NCC) không có chức năng xin mẫu thử.'); return; }
+    // Sample requests are persisted by the authenticated marketplace API.
+    function requestSample(name, supplier = '', cas = '', productId = '', supplierOrgId = '') {
+      if (!isVerifiedBuyer()) {
+        showToast('Chỉ Buyer đã xác minh KYB mới có thể yêu cầu mẫu.');
+        if (!currentUser) openAuthModal();
+        return;
+      }
       const fallback = findSupplierForProductName(name);
       const activeSupplier = supplier || fallback.supplier;
-      const info = SUPPLIERS_DB[activeSupplier] || {};
       pendingSample = {
         name,
         supplier: activeSupplier,
-        email: info.email || 'sales@biosource.vn',
+        supplierOrgId: supplierOrgId || fallback.supplierOrgId,
+        productId: productId || fallback.productId,
         cas: cas || fallback.cas || '—'
       };
+      if (!pendingSample.productId || !pendingSample.supplierOrgId) {
+        showToast('Không tìm thấy sản phẩm hoặc nhà cung cấp hợp lệ.');
+        return;
+      }
       document.getElementById('sampleModalTitle').innerText = `Xin mẫu thử: ${name}`;
       document.getElementById('sampleSupplierName').innerText = activeSupplier;
-      document.getElementById('sampleSupplierEmail').innerText = pendingSample.email;
-      if (currentUser && currentUser.role === 'buyer') {
-        document.getElementById('sampleRecipient').value = `${currentUser.name} (${currentUser.company})`;
-        document.getElementById('samplePhone').value = currentUser.phone;
-        document.getElementById('sampleAddress').value = currentUser.address;
-      }
+      document.getElementById('sampleSupplierEmail').innerText = 'Yêu cầu được lưu trong marketplace.';
+      document.getElementById('sampleRecipient').value = currentUser.name;
+      document.getElementById('samplePhone').value = currentUser.phone;
+      document.getElementById('sampleAddress').value = currentUser.address;
       document.getElementById('sampleModal').classList.remove('hidden');
     }
-    function confirmSampleRequest() {
+    async function confirmSampleRequest() {
       const recipient = document.getElementById('sampleRecipient').value.trim();
       const phone = document.getElementById('samplePhone').value.trim();
       const address = document.getElementById('sampleAddress').value.trim();
       const note = document.getElementById('sampleNote').value.trim();
       if (!recipient || !phone || !address) { showToast('Vui lòng nhập đầy đủ Tên, SĐT và Địa chỉ nhận mẫu!'); return; }
-
-      const smpCode = 'SMP-' + Math.floor(210 + Math.random() * 780);
-      const buyerCompany = currentUser ? currentUser.company : recipient;
-      SAMPLE_REQUESTS.unshift({
-        id: smpCode,
-        buyerCompany,
-        supplier: pendingSample.supplier,
-        name: pendingSample.name,
-        recipient,
-        phone,
-        address,
-        note,
-        stageIdx: 0,
-        cancelReason: '',
-        date: nowStamp().slice(0, 10),
-        logs: [{ by: 'Buyer', action: `Tạo yêu cầu mẫu (${smpCode})`, at: nowStamp() }]
-      });
-      saveState(); closeModal('sampleModal'); document.getElementById('sampleNote').value = '';
-
-      document.getElementById('emailDraftTitle').innerText = `Mã yêu cầu mẫu: ${smpCode}`;
-      document.getElementById('emailDraftBody').innerText =
-`To: ${pendingSample.email}
-Subject: [${smpCode}] Yêu cầu gửi mẫu thử — ${pendingSample.name}
-
-Kính gửi Bộ phận Kinh doanh ${pendingSample.supplier},
-
-Đơn vị yêu cầu: ${recipient}
-Nguyên liệu: ${pendingSample.name} (CAS: ${pendingSample.cas})
-SĐT liên hệ: ${phone}
-Địa chỉ nhận mẫu: ${address}
-Ghi chú: ${note || 'Không có'}
-
-Kính mong Quý công ty xác nhận và gửi mẫu thử kèm CoA lô mới nhất giúp chúng tôi.
-Trân trọng,`;
-      document.getElementById('emailDraftModal').classList.remove('hidden');
+      const result = await performApiAction(
+        () => window.BioSourceAPI.createSample({
+          productId: pendingSample.productId,
+          supplierOrgId: pendingSample.supplierOrgId,
+          recipient,
+          phone,
+          address,
+          note
+        }),
+        'Yêu cầu mẫu đã được gửi và lưu.'
+      );
+      if (result) {
+        closeModal('sampleModal');
+        document.getElementById('sampleNote').value = '';
+      }
     }
 
-    // PURCHASE REQUEST + EMAIL DRAFT
-    function openPurchaseModal(productName, supplier, moq, cas = '—') {
-      if (isSupplierRole()) { showToast('Tài khoản Nhà cung cấp (NCC) không có chức năng mua hàng.'); return; }
-      const info = SUPPLIERS_DB[supplier] || {};
-      pendingPurchase = { productName, supplier, email: info.email || 'sales@biosource.vn', cas };
+    // Order requests are validated and recorded by the backend.
+    function openPurchaseModal(productName, supplier, moq, cas = '—', productId = '', offerId = '') {
+      if (!isVerifiedBuyer()) {
+        showToast('Chỉ Buyer đã xác minh KYB mới có thể gửi yêu cầu mua.');
+        if (!currentUser) openAuthModal();
+        return;
+      }
+      pendingPurchase = { productName, supplier, cas, productId, offerId };
       document.getElementById('purchaseModalTitle').innerText = `Mua: ${productName}`;
       document.getElementById('purchaseSupplierName').innerText = supplier;
-      document.getElementById('purchaseSupplierEmail').innerText = pendingPurchase.email;
+      document.getElementById('purchaseSupplierEmail').innerText = 'Yêu cầu được lưu trong marketplace.';
       document.getElementById('purchaseQty').value = moq || '1 kg';
-      if (currentUser && currentUser.role === 'buyer') {
-        document.getElementById('purchaseCompany').value = currentUser.company;
-        document.getElementById('purchasePhone').value = currentUser.phone;
-        document.getElementById('purchaseBuyerEmail').value = currentUser.email;
-      }
+      document.getElementById('purchaseBuyerSummary').innerText = `${currentUser.company} • ${currentUser.email}`;
       document.getElementById('purchaseModal').classList.remove('hidden');
     }
-    function confirmPurchaseRequest() {
+    async function confirmPurchaseRequest() {
       const qty = document.getElementById('purchaseQty').value.trim();
-      const phone = document.getElementById('purchasePhone').value.trim();
-      const company = document.getElementById('purchaseCompany').value.trim();
-      const buyerEmail = document.getElementById('purchaseBuyerEmail').value.trim();
       const note = document.getElementById('purchaseNote').value.trim();
-      if (!qty || !phone || !company || !buyerEmail) { showToast('Vui lòng điền đầy đủ thông tin bắt buộc!'); return; }
-
-      const reqCode = 'REQ-' + Math.floor(1000 + Math.random() * 8999);
-      BUYER_ORDERS.unshift({
-        poCode: reqCode, buyerCompany: company, name: pendingPurchase.productName, cas: pendingPurchase.cas,
-        supplier: pendingPurchase.supplier, qtyKg: qty, stageIdx: 0, eta: 'Đã gửi email Sales (Chờ làm hợp đồng)', note, cancelReason: '',
-        logs: [{ by: 'Buyer', action: `Tạo yêu cầu mua (${reqCode})`, at: nowStamp() }]
-      });
-      saveState(); closeModal('purchaseModal'); document.getElementById('purchaseNote').value = '';
-
-      document.getElementById('emailDraftTitle').innerText = `Mã yêu cầu: ${reqCode}`;
-      document.getElementById('emailDraftBody').innerText =
-`To: ${pendingPurchase.email}
-Subject: [${reqCode}] Yêu cầu mua & làm hợp đồng — ${pendingPurchase.productName}
-
-Kính gửi Bộ phận Kinh doanh ${pendingPurchase.supplier},
-
-Đơn vị mua: ${company}
-Nguyên liệu: ${pendingPurchase.productName} (CAS: ${pendingPurchase.cas})
-Số lượng dự kiến: ${qty}
-Email nhận báo giá & HĐ: ${buyerEmail}
-SĐT / Zalo: ${phone}
-Ghi chú hợp đồng: ${note || 'Không có'}
-
-Trân trọng,`;
-      document.getElementById('emailDraftModal').classList.remove('hidden');
-    }
-    function copyEmailDraft() {
-      const text = document.getElementById('emailDraftBody').innerText || '';
-      if (!text) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text)
-          .then(() => showToast('Đã copy toàn bộ nội dung email!'))
-          .catch(() => fallbackCopyText(text));
-      } else {
-        fallbackCopyText(text);
+      if (!qty || !pendingPurchase.offerId) { showToast('Vui lòng nhập số lượng và chọn báo giá hợp lệ.'); return; }
+      const result = await performApiAction(
+        () => window.BioSourceAPI.createOrder({ offerId: pendingPurchase.offerId, quantity: qty, note }),
+        'Yêu cầu mua đã được gửi và lưu.'
+      );
+      if (result) {
+        closeModal('purchaseModal');
+        document.getElementById('purchaseNote').value = '';
       }
     }
-    function fallbackCopyText(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Đã copy toàn bộ nội dung email!');
-      } catch (e) {
-        showToast('Không thể copy tự động, vui lòng bôi đen & nhấn Ctrl+C.');
-      }
-      document.body.removeChild(ta);
-    }
-    function sendEmailDraft() {
-      const text = document.getElementById('emailDraftBody').innerText || '';
-      const lines = text.split('\n');
-      let to = '', subject = '', bodyStart = 0;
-      for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
-        if (line.startsWith('To:')) { to = line.replace('To:', '').trim(); bodyStart = i + 1; }
-        else if (line.startsWith('Subject:')) { subject = line.replace('Subject:', '').trim(); bodyStart = i + 1; }
-        else if (line.trim() === '' && bodyStart === i) { bodyStart = i + 1; break; }
-      }
-      const body = lines.slice(bodyStart).join('\n').trim();
-      window.location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      showToast('Đang mở ứng dụng email để gửi...');
-    }
-
     // CANCEL / REJECT MODAL LOGIC
     function openCancelReasonModal(payload) {
       pendingCancel = payload;
@@ -1710,38 +1434,28 @@ Trân trọng,`;
       closeModal('cancelReasonModal');
       renderSupplierStep4();
     }
-    function confirmCancelReason() {
+    async function confirmCancelReason() {
       if (!pendingCancel) return;
       const reason = document.getElementById('cancelReasonInput').value.trim() || 'Không nêu lý do cụ thể';
-      const byRole = isSupplierRole() ? 'Supplier' : 'Buyer';
       if (pendingCancel.type === 'po') {
         const o = BUYER_ORDERS[pendingCancel.index];
-        if (o) {
-          o.stageIdx = PO_CANCELLED_IDX;
-          o.cancelReason = reason;
-          o.eta = `Đã hủy đơn hàng — ${reason}`;
-          o.logs = o.logs || [];
-          o.logs.push({ by: byRole, action: `Hủy đơn hàng (${reason})`, at: nowStamp() });
-          showToast(`Đã hủy đơn ${o.poCode}.`);
-        }
+        if (!o) return;
+        const result = await performApiAction(
+          () => window.BioSourceAPI.updateOrderStatus(o.id, 'cancelled', reason),
+          `Đã hủy đơn ${o.poCode}.`
+        );
+        if (!result) return;
       } else if (pendingCancel.type === 'sample') {
         const s = SAMPLE_REQUESTS[pendingCancel.index];
-        if (s) {
-          s.stageIdx = SAMPLE_CANCELLED_IDX;
-          s.cancelReason = reason;
-          s.logs = s.logs || [];
-          s.logs.push({ by: byRole, action: `Từ chối cung cấp mẫu (${reason})`, at: nowStamp() });
-          showToast(`Đã từ chối / hủy mẫu ${s.id}.`);
-        }
+        if (!s) return;
+        const result = await performApiAction(
+          () => window.BioSourceAPI.updateSampleStatus(s.dbId, 'rejected', reason),
+          `Đã từ chối mẫu ${s.id}.`
+        );
+        if (!result) return;
       }
       pendingCancel = null;
-      saveState();
       closeModal('cancelReasonModal');
-      renderSupplierStep4();
-      if (!document.getElementById('buyerModal').classList.contains('hidden')) {
-        renderBuyerOrders();
-        renderBuyerSamples();
-      }
     }
 
     // SUPPLIER PORTAL
@@ -1782,13 +1496,16 @@ Trân trọng,`;
       });
       renderSupplierDashboard();
     }
-    function updateProductPriceInline(id, val) {
+    async function updateProductPriceInline(id, val) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
       const parsed = parseFloat(val.trim());
-      p.priceVnd = (val.trim() === '' || isNaN(parsed) || parsed <= 0) ? null : parsed;
-      if (Array.isArray(p.competingOffers)) { const targetCo = isSupplierRole() ? currentUser.company : p.supplier; const match = p.competingOffers.find(o => o.supplier === targetCo); if (match) match.priceVnd = p.priceVnd; }
-      saveState(); applyFilters(); renderSupplierDashboard();
+      const offer = getMyOffer(p);
+      if (!offer?.id || !Number.isFinite(parsed) || parsed <= 0) {
+        showToast('Nhập giá hợp lệ cho báo giá của bạn.');
+        return;
+      }
+      await performApiAction(() => window.BioSourceAPI.updateOffer(offer.id, { price: parsed }), 'Đã cập nhật giá.');
     }
     function openEditProductModal(id) {
       const p = PRODUCTS.find(x => x.id === id);
@@ -1805,23 +1522,58 @@ Trân trọng,`;
     function renderEditDocsList(p) {
       document.getElementById('editProdDocsList').innerHTML = (p.docs || []).map(d => `<div class="px-2.5 py-1.5 rounded bg-slate-50 border text-slate-700">${escapeHtml(d.label)} (Lô: ${escapeHtml(d.lotNo || '—')} • HSD: ${escapeHtml(d.expiryDate || '—')})</div>`).join('');
     }
-    function addDocToEditedProduct(input) {
+    async function addDocToEditedProduct(input) {
       const p = PRODUCTS.find(x => x.id === document.getElementById('editProdId').value);
       if (!p || !input.files?.[0]) return;
-      const label = document.getElementById('editNewDocLabel').value.trim() || input.files[0].name;
-      p.docs.push({ name: input.files[0].name, label, lotNo: 'NEW-LOT', expiryDate: '2027-12-31' });
-      saveState(); renderEditDocsList(p); applyFilters();
+      const offer = getMyOffer(p);
+      try {
+        if (!offer?.id) throw new Error('Báo giá của bạn chưa được thiết lập.');
+        await window.BioSourceAPI.uploadCoaFile({
+          productId: p.id,
+          offerId: offer.id,
+          file: input.files[0],
+          lotNumber: '',
+          expiryDate: ''
+        });
+        await refreshSnapshot();
+        const updatedProduct = PRODUCTS.find(item => item.id === p.id);
+        if (updatedProduct) renderEditDocsList(updatedProduct);
+        input.value = '';
+        showToast('Đã tải CoA lên kho bảo mật.');
+      } catch (error) {
+        showToast(`Không thể tải CoA: ${error.message}`);
+      }
     }
-    function saveEditedProduct() {
+    async function saveEditedProduct() {
       const p = PRODUCTS.find(x => x.id === document.getElementById('editProdId').value);
       if (!p) return;
-      p.name = document.getElementById('editProdName').value.trim() || p.name;
-      p.moq = document.getElementById('editProdMoq').value.trim() || p.moq;
+      const name = document.getElementById('editProdName').value.trim() || p.name;
+      const moq = document.getElementById('editProdMoq').value.trim();
       const parsed = parseFloat(document.getElementById('editProdPrice').value.trim());
-      p.priceVnd = isNaN(parsed) || parsed <= 0 ? null : parsed;
-      p.paymentTerms = document.getElementById('editProdPay').value;
-      if (Array.isArray(p.competingOffers)) { const targetCo = isSupplierRole() ? currentUser.company : p.supplier; const match = p.competingOffers.find(o => o.supplier === targetCo); if (match) { match.priceVnd = p.priceVnd; match.moq = p.moq; match.paymentTerms = p.paymentTerms; } }
-      saveState(); closeModal('editProductModal'); applyFilters(); renderSupplierDashboard();
+      const offer = getMyOffer(p);
+      if (!offer?.id || !moq || !Number.isFinite(parsed) || parsed <= 0) {
+        showToast('Vui lòng nhập giá và MOQ hợp lệ.');
+        return;
+      }
+      try {
+        await window.BioSourceAPI.updateProduct(p.id, { name });
+        await window.BioSourceAPI.updateOffer(offer.id, {
+          price: parsed,
+          minimum_order_quantity: Number.parseFloat(moq),
+          quantity_unit: 'kg',
+          terms: document.getElementById('editProdPay').value
+        });
+        await refreshSnapshot();
+        closeModal('editProductModal');
+        showToast('Đã cập nhật sản phẩm và báo giá.');
+      } catch (error) {
+        try {
+          await refreshSnapshot();
+        } catch (refreshError) {
+          setBackendStatus(`Không thể làm mới dữ liệu marketplace: ${refreshError.message}`, 'error');
+        }
+        showToast(`Không thể cập nhật sản phẩm: ${error.message}`);
+      }
     }
 
     function renderSupplierDashboard() {
@@ -1903,56 +1655,98 @@ Trân trọng,`;
       if (!file) return;
       const allowedTypes = ['application/pdf', 'image/jpeg', 'image/png'];
       const allowedExtension = /\.(pdf|jpe?g|png)$/i.test(file.name);
-      if (!allowedExtension || (file.type && !allowedTypes.includes(file.type))) {
+      if (!allowedExtension || (file.type && !allowedTypes.includes(file.type)) || file.size > 10 * 1024 * 1024) {
         input.value = '';
         document.getElementById('supCoaFileName').innerText = '';
-        showToast('Chỉ chấp nhận file CoA PDF, JPG hoặc PNG.');
+        showToast('Chỉ chấp nhận file CoA PDF, JPG hoặc PNG có dung lượng tối đa 10 MB.');
         return;
       }
       document.getElementById('supCoaFileName').innerText = file.name;
-      showToast('Đã chọn CoA. Hãy nhập thông tin nguyên liệu thủ công.');
+      showToast('Đã chọn CoA; thông tin nguyên liệu cần được nhập thủ công.');
     }
 
-    function publishSupplierProduct() {
+    async function publishSupplierProduct() {
+      if (!isSupplierRole() || currentUser.kybStatus !== 'verified') {
+        showToast('Tổ chức cần được quản trị viên xác minh KYB trước khi đăng sản phẩm.');
+        return;
+      }
       const name = document.getElementById('supNameEn').value.trim();
       const vi = document.getElementById('supNameVi').value.trim();
       const cas = document.getElementById('supCas').value.trim();
-      if (!name || !vi || !cas) { showToast('Vui lòng nhập Tên (EN), Tên VI và CAS.'); return; }
-      const grade = document.getElementById('supGrade').value;
-      const supplier = document.getElementById('supCompany').value.trim() || 'NCC mới';
-      const parsed = parseFloat(document.getElementById('supPrice').value.trim());
-      PRODUCTS.unshift({
-        id: 'sup-' + Date.now(), code: name.slice(0, 2).toUpperCase(), badgeColor: 'bg-sky-600',
-        name, sci: document.getElementById('supSci').value.trim() || name, vi, cas,
-        qualityGrade: grade, standards: document.getElementById('supStd').value.split(',').map(s => s.trim()).filter(Boolean),
-        priceVnd: isNaN(parsed) || parsed <= 0 ? null : parsed, moq: document.getElementById('supMoq').value.trim() || '1 kg',
-        trend: 'NEW', paymentTerms: document.getElementById('supPay').value, delivery: '2–5 Days', supplier,
-        inStockLocal: true, poolCurrent: 0, poolTarget: 25, sampleAvailable: document.getElementById('supSample').checked,
-        assay: 'Theo CoA', heavyMetals: 'Pass', micro: 'Pass', docs: [{ name: `CoA_${cas}.pdf`, label: `CoA ${name}`, lotNo: 'NEW-2026', expiryDate: '2027-12-31' }], keywords: [name.toLowerCase(), cas]
-      });
-      saveState(); applyFilters(); closeModal('supplierModal'); showToast(`Đã đăng "${name}" (${grade})!`);
-    }
-
-    function updatePoolStage(idx, val) {
-      const pool = BUYER_POOLS[idx];
-      pool.stageIdx = parseInt(val, 10);
-      pool.logs = pool.logs || [];
-      pool.logs.push({ by: 'Supplier', action: `Pool → ${POOL_STAGES[pool.stageIdx]}`, at: nowStamp() });
-      if (pool.stageIdx === 2) {
-        BUYER_ORDERS.unshift({
-          poCode: 'PO-' + pool.poolCode.replace('POOL-', ''),
-          buyerCompany: pool.buyerCompany, name: pool.name, cas: pool.cas,
-          supplier: pool.supplier, qtyKg: pool.qtyKg, stageIdx: 1,
-          eta: 'Chốt từ Pool → Đang làm hợp đồng', note: pool.note, cancelReason: '',
-          logs: [{ by: 'System', action: `Chuyển từ ${pool.poolCode} sang PO`, at: nowStamp() }]
-        });
-        showToast(`Đã chốt ${pool.poolCode} thành đơn PO!`);
+      const file = document.getElementById('supCoaFile').files?.[0];
+      const moq = document.getElementById('supMoq').value.trim();
+      const price = parseFloat(document.getElementById('supPrice').value);
+      if (!name || !vi || !cas || !file || !moq || !Number.isFinite(price) || price <= 0) {
+        showToast('Vui lòng nhập tên, CAS, giá, MOQ hợp lệ và chọn file CoA.');
+        return;
       }
-      saveState(); renderSupplierStep4();
+      const grade = document.getElementById('supGrade').value;
+      const standards = document.getElementById('supStd').value.split(',').map(value => value.trim()).filter(Boolean);
+      const poolEnabled = document.getElementById('supPool').checked;
+      if (!grade) {
+        showToast('Chọn cấp chất lượng cho sản phẩm.');
+        return;
+      }
+      try {
+        const product = await window.BioSourceAPI.createProduct({
+          name,
+          casNumber: cas,
+          description: vi,
+          specifications: {
+            code: name.slice(0, 2).toUpperCase(),
+            sci: document.getElementById('supSci').value.trim() || name,
+            vi,
+            quality_grade: grade,
+            standards,
+            sample_available: document.getElementById('supSample').checked,
+            in_stock_local: !poolEnabled,
+            pool_target: poolEnabled ? 25 : 0,
+            keywords: [name.toLowerCase(), cas]
+          }
+        });
+        const offer = await window.BioSourceAPI.createOffer({
+          productId: product.id,
+          price,
+          minimumOrderQuantity: moq,
+          quantityUnit: 'kg',
+          leadTimeDays: 5,
+          terms: document.getElementById('supPay').value
+        });
+        await window.BioSourceAPI.uploadCoaFile({
+          productId: product.id,
+          offerId: offer.id,
+          file,
+          lotNumber: document.getElementById('supCoaLot').value.trim(),
+          expiryDate: document.getElementById('supCoaExpiry').value
+        });
+        await window.BioSourceAPI.publishProduct(product.id);
+        await refreshSnapshot();
+        closeModal('supplierModal');
+        showToast(`Đã đăng "${name}" (${grade}) cùng báo giá và CoA.`);
+      } catch (error) {
+        try {
+          await refreshSnapshot();
+        } catch (refreshError) {
+          setBackendStatus(`Không thể làm mới danh mục: ${refreshError.message}`, 'error');
+        }
+        showToast(`Không thể đăng sản phẩm: ${error.message}`);
+      }
     }
 
-    function updateOrderStage(orderIdx, newStageIdx) {
+    async function updatePoolStage(idx, val) {
+      const pool = BUYER_POOLS[idx];
+      if (!pool) return;
+      const status = ({ 0: 'collecting', 1: 'closed', 2: 'cancelled' })[val];
+      if (!status) return;
+      await performApiAction(
+        () => window.BioSourceAPI.updatePoolStatus(pool.id, status),
+        `Đã cập nhật Pool ${pool.poolCode}.`
+      );
+    }
+
+    async function updateOrderStage(orderIdx, newStageIdx) {
       const o = BUYER_ORDERS[orderIdx];
+      if (!o) return;
       const next = parseInt(newStageIdx, 10);
       if (next === 3) {
         showToast('Chỉ Buyer mới có quyền xác nhận "Đã nhận hàng" trong Buyer Portal!');
@@ -1968,16 +1762,32 @@ Trân trọng,`;
         });
         return;
       }
-      o.stageIdx = next;
-      o.cancelReason = '';
-      o.logs = o.logs || [];
-      o.logs.push({ by: 'Supplier', action: PO_STAGES[next], at: nowStamp() });
-      saveState(); renderSupplierStep4();
-      showToast(`Đã cập nhật ${o.poCode} → ${PO_STAGES[next]}`);
+      const status = ({ 0: 'requested', 1: 'processing', 2: 'shipped' })[next];
+      if (next === 1 && o.status === 'requested') {
+        await performApiAction(
+          () => window.BioSourceAPI.updateOrderStatus(o.id, 'accepted'),
+          `Đã xác nhận yêu cầu ${o.poCode}.`
+        );
+        return;
+      }
+      if (next === 2) {
+        await performApiAction(async () => {
+          if (o.status === 'requested') {
+            await window.BioSourceAPI.updateOrderStatus(o.id, 'accepted');
+            await window.BioSourceAPI.updateOrderStatus(o.id, 'processing');
+          } else if (o.status === 'accepted') {
+            await window.BioSourceAPI.updateOrderStatus(o.id, 'processing');
+          }
+          return window.BioSourceAPI.updateOrderStatus(o.id, 'shipped');
+        }, `Đã cập nhật ${o.poCode} → ${PO_STAGES[next]}.`);
+        return;
+      }
+      if (!status) return;
     }
 
-    function updateSampleStage(sampleIdx, newStageIdx) {
+    async function updateSampleStage(sampleIdx, newStageIdx) {
       const s = SAMPLE_REQUESTS[sampleIdx];
+      if (!s) return;
       const next = parseInt(newStageIdx, 10);
       if (next === SAMPLE_CANCELLED_IDX) {
         openCancelReasonModal({
@@ -1988,23 +1798,28 @@ Trân trọng,`;
         });
         return;
       }
-      s.stageIdx = next;
-      s.cancelReason = '';
-      s.logs = s.logs || [];
-      s.logs.push({ by: 'Supplier', action: SAMPLE_STAGES[next], at: nowStamp() });
-      saveState(); renderSupplierStep4();
-      showToast(`Đã cập nhật mẫu ${s.id} → ${SAMPLE_STAGES[next]}`);
+      const status = ({ 0: 'accepted', 1: 'shipped', 2: 'completed' })[next];
+      if (next === 1 && s.status === 'requested') {
+        await performApiAction(async () => {
+          await window.BioSourceAPI.updateSampleStatus(s.dbId, 'accepted');
+          return window.BioSourceAPI.updateSampleStatus(s.dbId, 'shipped');
+        }, `Đã cập nhật mẫu ${s.id} → ${SAMPLE_STAGES[next]}.`);
+        return;
+      }
+      if (!status) return;
+      await performApiAction(
+        () => window.BioSourceAPI.updateSampleStatus(s.dbId, status),
+        `Đã cập nhật mẫu ${s.id} → ${SAMPLE_STAGES[next]}.`
+      );
     }
 
-    function buyerConfirmReceived(orderIdx) {
+    async function buyerConfirmReceived(orderIdx) {
       const o = BUYER_ORDERS[orderIdx];
-      o.stageIdx = 3;
-      o.receivedDate = nowStamp().slice(0, 10);
-      o.eta = `Hoàn thành ngày ${o.receivedDate}`;
-      o.logs = o.logs || [];
-      o.logs.push({ by: 'Buyer', action: 'Xác nhận đã nhận hàng & đóng đơn', at: nowStamp() });
-      saveState(); renderBuyerOrders();
-      showToast(`Đã xác nhận nhận hàng cho ${o.poCode}!`);
+      if (!o) return;
+      await performApiAction(
+        () => window.BioSourceAPI.updateOrderStatus(o.id, 'completed'),
+        `Đã xác nhận nhận hàng cho ${o.poCode}.`
+      );
     }
 
     function renderSupplierStep4() {
@@ -2041,12 +1856,13 @@ Trân trọng,`;
 
       document.getElementById('supOrdersHistoryList').innerHTML = historyOrders.length ? historyOrders.map(({ o }) => {
         const isCancelled = o.stageIdx === PO_CANCELLED_IDX;
+        const isRejected = o.status === 'rejected';
         return `
         <div class="p-3 rounded-xl border ${isCancelled ? 'border-rose-200 bg-rose-50/50' : 'border-emerald-200 bg-emerald-50/40'} flex flex-wrap items-center justify-between gap-2">
           <div>
             <div class="font-bold ${isCancelled ? 'text-rose-950' : 'text-emerald-950'}">
               <span class="${isCancelled ? 'text-rose-700' : 'text-emerald-700'}">${escapeHtml(o.poCode)}</span> ${escapeHtml(o.name)} (${escapeHtml(o.qtyKg)})
-              <span class="ml-1 px-2 py-0.5 rounded-full ${isCancelled ? 'bg-rose-600' : 'bg-emerald-600'} text-white text-[10px]">${isCancelled ? 'Đã hủy' : 'Hoàn thành'}</span>
+              <span class="ml-1 px-2 py-0.5 rounded-full ${isCancelled ? 'bg-rose-600' : 'bg-emerald-600'} text-white text-[10px]">${isRejected ? 'Bị từ chối' : isCancelled ? 'Đã hủy' : 'Hoàn thành'}</span>
             </div>
             <div class="text-[11px] text-slate-600">🏢 Buyer: ${escapeHtml(o.buyerCompany)} • ${isCancelled ? `Lý do: ${escapeHtml(o.cancelReason || '—')}` : `Ngày nhận: ${escapeHtml(o.receivedDate || '—')}`}</div>
           </div>
@@ -2054,24 +1870,27 @@ Trân trọng,`;
         </div>`;
       }).join('') : `<div class="text-slate-400 italic py-2">Chưa có đơn hoàn thành hoặc đã hủy.</div>`;
 
-      document.getElementById('supRfqQuoteList').innerHTML = BUYER_RFQS.map(r => `
+      document.getElementById('supRfqQuoteList').innerHTML = BUYER_RFQS.length ? BUYER_RFQS.map(r => `
         <div class="p-3 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-white">
           <div>
             <div class="font-bold text-slate-900"><span class="text-indigo-600">${escapeHtml(r.id)}</span> ${escapeHtml(r.name)} ${getGradeBadgeHtml(r.grade)}</div>
             <div class="text-[11px] text-slate-500">Cần mua: ${r.qtyKg} kg • ${escapeHtml(r.status)}</div>
           </div>
-          <div class="flex items-center gap-2">
-            <label class="px-2.5 py-1.5 rounded-lg border cursor-pointer text-[11px] font-bold ${rfqCoaFiles[r.id] ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-rose-50 border-rose-300 text-rose-700'}">
-              ${rfqCoaFiles[r.id] ? '✓ ' + escapeHtml(rfqCoaFiles[r.id]) : '+ Đính kèm CoA *'}
-              <input type="file" accept=".pdf,.jpg,.png" class="hidden" onchange="rfqCoaFiles['${escapeHtml(r.id)}'] = this.files[0]?.name || 'CoA.pdf'; renderSupplierStep4();" />
-            </label>
-            <input id="rfqQuote_${escapeHtml(r.id)}" type="number" min="0" step="1000" placeholder="VNĐ/kg" class="w-28 px-2 py-1.5 rounded-lg border" />
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full md:w-auto">
+            <input id="rfqQuote_${escapeHtml(r.id)}" type="number" min="0.01" step="1000" placeholder="Giá VNĐ/kg" class="min-w-0 px-2 py-1.5 rounded-lg border" />
+            <input id="rfqMoq_${escapeHtml(r.id)}" type="number" min="0.01" step="0.5" placeholder="MOQ (kg)" class="min-w-0 px-2 py-1.5 rounded-lg border" />
+            <input id="rfqLeadTime_${escapeHtml(r.id)}" type="number" min="0" step="1" placeholder="Ngày giao" class="min-w-0 px-2 py-1.5 rounded-lg border" />
             <button type="button" onclick="sendSupplierQuote('${escapeHtml(r.id)}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Gửi báo giá</button>
           </div>
-        </div>`).join('');
+        </div>`).join('') : `<div class="text-slate-400 italic py-2">Chưa có yêu cầu RFQ đang mở.</div>`;
 
       document.getElementById('supSampleUpdateList').innerHTML = SAMPLE_REQUESTS.map((s, idx) => {
         const isCancelled = s.stageIdx === SAMPLE_CANCELLED_IDX;
+        const sampleActions = s.status === 'requested'
+          ? [{ value: 0, label: 'Xác nhận yêu cầu' }, { value: 3, label: 'Từ chối mẫu' }]
+          : s.status === 'accepted'
+            ? [{ value: 1, label: 'Đã gửi mẫu' }, { value: 3, label: 'Từ chối mẫu' }]
+            : [];
         return `
         <div class="p-3 rounded-xl border ${isCancelled ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-white'} flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -2079,23 +1898,36 @@ Trân trọng,`;
             <div class="text-[11px] text-slate-600">🏢 Buyer: ${escapeHtml(s.buyerCompany)} • ${escapeHtml(s.recipient)}</div>
             ${isCancelled && s.cancelReason ? `<div class="text-[10px] text-rose-700 font-semibold mt-0.5">Lý do từ chối: ${escapeHtml(s.cancelReason)}</div>` : ''}
           </div>
-          <select onchange="updateSampleStage(${idx}, this.value)" class="px-2.5 py-1.5 rounded-lg border ${isCancelled ? 'border-rose-300 text-rose-800 bg-rose-50' : 'bg-slate-50'} font-semibold">
-            ${SAMPLE_STAGES.map((st, sIdx) => `<option value="${sIdx}" ${s.stageIdx === sIdx ? 'selected' : ''}>${st}</option>`).join('')}
-          </select>
+          ${sampleActions.length
+            ? `<select onchange="updateSampleStage(${idx}, this.value)" class="px-2.5 py-1.5 rounded-lg border ${isCancelled ? 'border-rose-300 text-rose-800 bg-rose-50' : 'bg-slate-50'} font-semibold">
+                <option value="" selected disabled>Chọn hành động</option>
+                ${sampleActions.map(action => `<option value="${action.value}">${action.label}</option>`).join('')}
+              </select>`
+            : `<span class="text-[11px] font-semibold ${isCancelled ? 'text-rose-700' : 'text-slate-500'}">${s.status === 'shipped' ? 'Chờ Buyer xác nhận đã nhận mẫu' : isCancelled ? 'Đã đóng yêu cầu' : 'Đã hoàn thành'}</span>`}
         </div>`;
       }).join('');
     }
 
-    function sendSupplierQuote(rfqId) {
-      if (!rfqCoaFiles[rfqId]) { showToast('Bắt buộc đính kèm CoA!'); return; }
+    async function sendSupplierQuote(rfqId) {
       const val = parseFloat(document.getElementById(`rfqQuote_${rfqId}`).value);
-      if (!val || val <= 0) { showToast('Nhập giá hợp lệ.'); return; }
+      const minimumOrderQuantity = parseFloat(document.getElementById(`rfqMoq_${rfqId}`).value);
+      const leadTimeDays = document.getElementById(`rfqLeadTime_${rfqId}`).value;
+      if (!val || val <= 0 || !minimumOrderQuantity || minimumOrderQuantity <= 0) {
+        showToast('Nhập giá và MOQ hợp lệ.');
+        return;
+      }
       const rfq = BUYER_RFQS.find(r => r.id === rfqId);
       if (!rfq) return;
-      rfq.quotesCount += 1;
-      rfq.status = `Đã nhận báo giá (${formatVnd(val)}/kg)`;
-      saveState(); renderSupplierStep4();
-      showToast(`Đã gửi báo giá cho ${rfqId}!`);
+      await performApiAction(
+        () => window.BioSourceAPI.createRfqQuote({
+          rfqId,
+          price: val,
+          minimumOrderQuantity: `${minimumOrderQuantity} kg`,
+          leadTimeDays,
+          terms: ''
+        }),
+        `Đã gửi báo giá cho ${rfqId}.`
+      );
     }
 
     // BUYER PORTAL
@@ -2118,7 +1950,7 @@ Trân trọng,`;
           <div class="flex flex-wrap justify-between gap-2 items-center">
             <div>
               <span class="font-bold ${isCancelled ? 'text-rose-700' : 'text-indigo-700'}">${escapeHtml(o.poCode)}</span> <b>${escapeHtml(o.name)}</b> • ${escapeHtml(o.supplier)} (${escapeHtml(o.qtyKg)})
-              ${isCancelled ? `<span class="ml-1.5 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">Đã hủy đơn hàng</span>` : ''}
+              ${isCancelled ? `<span class="ml-1.5 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold">${o.status === 'rejected' ? 'Bị nhà cung cấp từ chối' : 'Đã hủy đơn hàng'}</span>` : ''}
             </div>
             <div class="flex items-center gap-2">
               <span class="${isCancelled ? 'text-rose-700' : 'text-slate-500'} font-semibold">${escapeHtml(o.eta)}</span>
@@ -2155,13 +1987,46 @@ Trân trọng,`;
         </div>`).join('') : `<div class="text-center text-slate-400 py-8">Chưa tham gia Pool nào.</div>`;
     }
     function renderBuyerRfqs() {
-      document.getElementById('buyerRfqList').innerHTML = BUYER_RFQS.map(r => `<div class="p-3 rounded-xl border bg-white flex justify-between"><div><b>${escapeHtml(r.id)}</b> ${escapeHtml(r.name)} (${r.qtyKg} kg)</div><span class="font-bold text-emerald-700">${escapeHtml(r.status)}</span></div>`).join('');
+      document.getElementById('buyerRfqList').innerHTML = BUYER_RFQS.length
+        ? BUYER_RFQS.map(r => `
+          <div class="p-3 rounded-xl border bg-white space-y-2">
+            <div class="flex flex-wrap justify-between gap-2">
+              <div><b>${escapeHtml(r.id)}</b> ${escapeHtml(r.name)} (${r.qtyKg} ${escapeHtml(r.quantityUnit || 'kg')})</div>
+              <span class="font-bold text-emerald-700">${r.quotesCount} báo giá</span>
+            </div>
+            ${(r.quotes || []).length
+              ? `<div class="space-y-1">${r.quotes.map(quote => `
+                  <div class="p-2 rounded-lg bg-emerald-50 border border-emerald-100 text-[11px]">
+                    <b>${escapeHtml(quote.supplier)}</b> • ${formatVnd(quote.priceVnd)}
+                    ${quote.minimumOrderQuantity ? ` • MOQ ${escapeHtml(quote.minimumOrderQuantity)}` : ''}
+                    ${quote.leadTimeDays !== null ? ` • ${quote.leadTimeDays} ngày` : ''}
+                    ${quote.terms ? ` • ${escapeHtml(quote.terms)}` : ''}
+                  </div>`).join('')}</div>`
+              : ''}
+          </div>`).join('')
+        : `<div class="text-center text-slate-400 py-8">Chưa có yêu cầu RFQ nào.</div>`;
     }
-    function submitBuyerRfq() {
+    async function submitBuyerRfq() {
       const name = document.getElementById('rfqName').value.trim();
-      if (!name) return;
-      BUYER_RFQS.unshift({ id: 'RFQ-' + Math.floor(110 + Math.random() * 80), name, cas: document.getElementById('rfqCas').value.trim(), grade: document.getElementById('rfqGrade').value, qtyKg: parseInt(document.getElementById('rfqQty').value || '1', 10), deadline: document.getElementById('rfqDeadline').value, quotesCount: 0, status: 'Đang chờ NCC báo giá' });
-      saveState(); document.getElementById('rfqName').value = ''; renderBuyerRfqs();
+      const quantity = parseFloat(document.getElementById('rfqQty').value || '1');
+      if (!name || !Number.isFinite(quantity) || quantity <= 0) {
+        showToast('Nhập tên nguyên liệu và số lượng RFQ hợp lệ.');
+        return;
+      }
+      const result = await performApiAction(
+        () => window.BioSourceAPI.createRfq({
+          title: name,
+          casNumber: document.getElementById('rfqCas').value.trim(),
+          grade: document.getElementById('rfqGrade').value,
+          quantity: `${quantity} kg`,
+          deadline: document.getElementById('rfqDeadline').value
+        }),
+        'Đã tạo yêu cầu RFQ.'
+      );
+      if (result) {
+        document.getElementById('rfqName').value = '';
+        renderBuyerRfqs();
+      }
     }
     function renderBuyerSamples() {
       document.getElementById('buyPanel3').innerHTML = SAMPLE_REQUESTS.map(s => {
@@ -2170,18 +2035,36 @@ Trân trọng,`;
         <div class="p-4 rounded-xl border ${isCancelled ? 'border-rose-300 bg-rose-50/40' : 'bg-white'} space-y-1">
           <div class="flex justify-between gap-2">
             <b>${escapeHtml(s.id)} ${escapeHtml(s.name)}</b>
-            <span class="${isCancelled ? 'text-rose-700' : 'text-sky-700'} font-bold">${SAMPLE_STAGES[s.stageIdx]}</span>
+            <div class="flex items-center gap-2">
+              <span class="${isCancelled ? 'text-rose-700' : 'text-sky-700'} font-bold">${escapeHtml(s.statusLabel || SAMPLE_STAGES[s.stageIdx])}</span>
+              ${s.stageIdx === 1 ? `<button type="button" onclick="buyerConfirmSample('${escapeHtml(s.dbId)}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[10px]">Đã nhận mẫu</button>` : ''}
+            </div>
           </div>
           <div class="text-slate-600">${escapeHtml(s.recipient)} • ${escapeHtml(s.phone)}</div>
           ${isCancelled && s.cancelReason ? `<div class="text-[11px] text-rose-800 font-semibold">Lý do từ chối: ${escapeHtml(s.cancelReason)}</div>` : ''}
         </div>`;
       }).join('');
     }
+    async function buyerConfirmSample(sampleId) {
+      await performApiAction(
+        () => window.BioSourceAPI.updateSampleStatus(sampleId, 'completed'),
+        'Đã xác nhận nhận mẫu.'
+      );
+    }
 
     // INIT
-    loadState();
+    window.addEventListener('biosource-api-ready', initializeApplication, { once: true });
+    window.addEventListener('biosource-auth-changed', async () => {
+      if (!apiInitialized || !window.BioSourceAPI?.isConfigured) return;
+      try {
+        await refreshSnapshot();
+      } catch (error) {
+        setBackendStatus(`Không thể làm mới dữ liệu marketplace: ${error.message}`, 'error');
+      }
+    });
     applyUserRoleUI();
     applyFilters();
+    if (window.BioSourceAPI) initializeApplication();
   </script>
 </body>
 </html>
