@@ -22,3 +22,8 @@ test('inline JavaScript parses before deployment', () => {
     assert.doesNotThrow(() => new vm.Script(source), 'inline JavaScript must be syntactically valid');
   }
 });
+
+test('CoA intake does not advertise automated extraction', () => {
+  assert.match(html, /thông tin được nhập thủ công/i);
+  assert.doesNotMatch(html, /AI\s+(?:sẽ\s+)?tự động trích xuất/i);
+});
